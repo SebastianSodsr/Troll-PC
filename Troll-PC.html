@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows 11 Professional (Totally Legitimate)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #005a9e;
+        }
+
+        /* Desktop Container */
+        #desktop {
+            width: 100vw;
+            height: calc(100vh - 48px);
+            background: url('https://picsum.photos/id/1059/1920/1080') center/cover no-repeat;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            flex-wrap: wrap;
+            align-content: flex-start;
+            padding: 10px;
+            gap: 15px;
+        }
+
+        /* Desktop Icons */
+        .icon {
+            width: 85px;
+            height: 90px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 12px;
+            padding: 5px;
+        }
+
+        .icon:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .icon-svg {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        /* Wallet Widget on Desktop */
+        #wallet-widget {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            color: #4caf50;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        /* Windows Taskbar */
+        #taskbar {
+            width: 100vw;
+            height: 48px;
+            background: rgba(30, 30, 30, 0.85);
+            backdrop-filter: blur(12px);
+            position: absolute;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .start-btn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 20px;
+            transition: background 0.2s;
+        }
+
+        .start-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .clock {
+            position: absolute;
+            right: 15px;
+            color: white;
+            font-size: 12px;
+            text-align: right;
+            cursor: default;
+        }
+
+        /* Start Menu UI */
+        #start-menu {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            width: 500px;
+            height: 520px;
+            background: rgba(32, 32, 32, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            z-index: 9998;
+            display: none;
+            flex-direction: column;
+            padding: 24px;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        #start-menu.open {
+            display: flex;
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .start-search {
+            width: 100%;
+            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            color: white;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .start-section-title {
+            font-size: 13px;
+            font-weight: 600;
+            margin: 20px 0 10px 0;
+            color: #ddd;
+        }
+
+        .start-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .start-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 5px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.15s;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        .start-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .start-item-icon {
+            font-size: 26px;
+            margin-bottom: 6px;
+        }
+
+        .start-footer {
+            margin-top: auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #0067c0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .power-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.2s;
+        }
+
+        .power-btn:hover {
+            background: rgba(255, 0, 0, 0.3);
+        }
+
+        /* Floating Windows */
+        .window {
+            position: absolute;
+            min-width: 320px;
+            background: #f3f3f3;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 1px solid rgba(0,0,0,0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+        }
+
+        .window.maximized {
+            top: 0 !important;
+            left: 0 !important;
+            width: 100vw !important;
+            height: calc(100vh - 48px) !important;
+            border-radius: 0 !important;
+        }
+
+        .window.ad-window {
+            border: 2px solid #ff4d4d;
+        }
+
+        .title-bar {
+            height: 32px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10px;
+            font-size: 12px;
+            font-weight: 600;
+            border-bottom: 1px solid #e5e5e5;
+            cursor: move;
+        }
+
+        .win-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-left: 5px;
+            cursor: pointer;
+        }
+
+        .close-btn { background: #ff5f56; }
+
+        .window-content {
+            padding: 20px;
+            font-size: 13px;
+            color: #333;
+            flex-grow: 1;
+            max-height: 100%;
+            overflow-y: auto;
+        }
+
+        /* UI Controls */
+        .btn-ui {
+            padding: 6px 16px;
+            background: #0067c0;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .btn-ui:hover { background: #005a9e; }
+        .btn-ui:disabled { background: #aaa; cursor: not-allowed; }
+
+        .btn-danger {
+            background: #d32f2f;
+        }
+        .btn-danger:hover { background: #b71c1c; }
+
+        /* Shopping App Custom Layout */
+        .shop-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 20px;
+            height: 100%;
+        }
+
+        .account-sidebar {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .shop-main {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .shop-list-max {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+            overflow-y: auto;
+            max-height: calc(100vh - 160px);
+            padding-right: 5px;
+        }
+
+        .shop-card-max {
+            border: 1px solid #ccc;
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .shop-card-max h4 {
+            margin: 0 0 8px 0;
+            font-size: 14px;
+        }
+
+        .shop-card-max p {
+            margin: 0 0 12px 0;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .shop-input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            user-select: text;
+        }
+
+        .credit-card-ui {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .credit-card-ui.frozen {
+            background: linear-gradient(135deg, #555, #222);
+        }
+
+        .suspended-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff4d4d;
+            color: white;
+            font-size: 9px;
+            font-weight: bold;
+            padding: 3px 6px;
+            border-radius: 4px;
+            letter-spacing: 1px;
+        }
+
+        .notepad-textarea {
+            width: 100%;
+            height: 180px;
+            resize: none;
+            border: 1px solid #ccc;
+            padding: 10px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            outline: none;
+            user-select: text;
+        }
+
+        /* Browser Styling */
+        .browser-bar {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .browser-url {
+            flex-grow: 1;
+            padding: 6px 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 12px;
+            user-select: text;
+            outline: none;
+        }
+
+        .browser-iframe {
+            width: 100%;
+            height: 350px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: white;
+        }
+
+        /* Flashy Flashing Colors Webpage Container */
+        .strobe-view {
+            width: 100%;
+            height: 350px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            animation: rapidStrobe 0.05s infinite linear;
+            text-align: center;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .strobe-text {
+            font-size: 28px;
+            font-weight: 900;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
+            animation: textStrobe 0.08s infinite linear;
+        }
+
+        .strobe-warning {
+            background: rgba(0,0,0,0.85);
+            color: #ff3333;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 15px;
+            border: 2px solid red;
+        }
+
+        @keyframes rapidStrobe {
+            0% { background-color: #ff0000; }
+            14% { background-color: #ff7f00; }
+            28% { background-color: #ffff00; }
+            42% { background-color: #00ff00; }
+            57% { background-color: #00ffff; }
+            71% { background-color: #0000ff; }
+            85% { background-color: #8b00ff; }
+            100% { background-color: #ffffff; }
+        }
+
+        @keyframes textStrobe {
+            0% { color: #ffffff; transform: scale(1); }
+            50% { color: #000000; transform: scale(1.1); }
+            100% { color: #ffff00; transform: scale(1); }
+        }
+
+        /* Tic-Tac-Toe Grid Styling */
+        .ttt-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            width: 210px;
+            margin: 10px auto;
+        }
+
+        .ttt-cell {
+            width: 65px;
+            height: 65px;
+            background: #fff;
+            border: 2px solid #0067c0;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Calculator Styling */
+        .calc-display {
+            width: 100%;
+            height: 40px;
+            background: #222;
+            color: #00ff66;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 20px;
+            text-align: right;
+            padding: 8px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+
+        .calc-btn {
+            padding: 12px;
+            background: #e0e0e0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .calc-btn:hover { background: #d0d0d0; }
+        .calc-btn-op { background: #0067c0; color: white; }
+        .calc-btn-op:hover { background: #005a9e; }
+
+        /* Minesweeper Grid */
+        .ms-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 30px);
+            gap: 3px;
+            justify-content: center;
+            margin: 10px auto;
+            background: #ccc;
+            padding: 5px;
+            border-radius: 4px;
+        }
+
+        .ms-cell {
+            width: 30px;
+            height: 30px;
+            background: #e0e0e0;
+            border: 1px solid #b0b0b0;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: inset 1px 1px 0px #fff, inset -1px -1px 0px #999;
+        }
+
+        .ms-cell.revealed {
+            background: #ffffff;
+            border: 1px solid #ddd;
+            box-shadow: none;
+        }
+
+        /* Troll BSOD Overlay */
+        #bsod {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #0078d7;
+            color: white;
+            z-index: 99999;
+            display: none;
+            padding: 10% 15%;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        #bsod h1 { font-size: 120px; margin: 0; }
+        #bsod p { font-size: 22px; line-height: 1.5; }
+
+        /* Inverted Screen Glitch */
+        .glitch-mode {
+            filter: invert(100%) hue-rotate(180deg) !important;
+        }
+    </style>
+</head>
+<body onclick="closeStartMenuOnOutsideClick(event)">
+
+    <!-- Wallet Display -->
+    <div id="wallet-widget" onclick="openWalletApp()">💳 Wallet: $<span id="wallet-amount">1000.00</span></div>
+
+    <!-- Desktop -->
+    <div id="desktop">
+        <div class="icon" onclick="openBrowser()">
+            <div class="icon-svg">🌐</div>
+            <div>Browser</div>
+        </div>
+        <div class="icon" onclick="openCalculator()">
+            <div class="icon-svg">🧮</div>
+            <div>Calculator</div>
+        </div>
+        <div class="icon" onclick="openTicTacToe()">
+            <div class="icon-svg">❌</div>
+            <div>Tic-Tac-Toe</div>
+        </div>
+        <div class="icon" onclick="openWalletApp()">
+            <div class="icon-svg">💳</div>
+            <div>Wallet App</div>
+        </div>
+        <div class="icon" onclick="openShopApp()">
+            <div class="icon-svg">🛍️</div>
+            <div>MegaDeals.exe</div>
+        </div>
+        <div class="icon" onclick="openFileExplorer()">
+            <div class="icon-svg">📁</div>
+            <div>Important Files</div>
+        </div>
+        <div class="icon" onclick="openNotepad()">
+            <div class="icon-svg">📝</div>
+            <div>Notepad</div>
+        </div>
+        <div class="icon" onclick="openCleaner()">
+            <div class="icon-svg">🧹</div>
+            <div>PC Speedup Pro</div>
+        </div>
+        <div class="icon" onclick="openAntivirusApp()">
+            <div class="icon-svg">🛡️</div>
+            <div>Antivirus 2026</div>
+        </div>
+        <div class="icon" onclick="openSecretGame()">
+            <div class="icon-svg">💣</div>
+            <div>Minesweeper</div>
+        </div>
+        <div class="icon" onclick="openRickRollApp()">
+            <div class="icon-svg">🎵</div>
+            <div>Untitled</div>
+        </div>
+    </div>
+
+    <!-- Start Menu -->
+    <div id="start-menu">
+        <input type="text" class="start-search" placeholder="Type here to search..." oninput="trollSearch(this)">
+        
+        <div class="start-section-title">Pinned Apps</div>
+        <div class="start-grid">
+            <div class="start-item" onclick="openBrowser()">
+                <div class="start-item-icon">🌐</div>
+                <div>Browser</div>
+            </div>
+            <div class="start-item" onclick="openCalculator()">
+                <div class="start-item-icon">🧮</div>
+                <div>Calculator</div>
+            </div>
+            <div class="start-item" onclick="openTicTacToe()">
+                <div class="start-item-icon">❌</div>
+                <div>Tic-Tac-Toe</div>
+            </div>
+            <div class="start-item" onclick="openWalletApp()">
+                <div class="start-item-icon">💳</div>
+                <div>Wallet App</div>
+            </div>
+            <div class="start-item" onclick="openShopApp()">
+                <div class="start-item-icon">🛍️</div>
+                <div>Mega Deals</div>
+            </div>
+            <div class="start-item" onclick="openNotepad()">
+                <div class="start-item-icon">📝</div>
+                <div>Notepad</div>
+            </div>
+            <div class="start-item" onclick="openCleaner()">
+                <div class="start-item-icon">🧹</div>
+                <div>PC Speedup</div>
+            </div>
+            <div class="start-item" onclick="openRickRollApp()">
+                <div class="start-item-icon">🎵</div>
+                <div>Untitled</div>
+            </div>
+            <div class="start-item" onclick="triggerBSOD()">
+                <div class="start-item-icon">💥</div>
+                <div>Instant Crash</div>
+            </div>
+        </div>
+
+        <div class="start-footer">
+            <div class="user-profile">
+                <div class="user-avatar">U</div>
+                <span>Unsuspecting Victim</span>
+            </div>
+            <div class="power-btn" onclick="tryShutdown()" title="Shut Down">⏻</div>
+        </div>
+    </div>
+
+    <!-- Taskbar -->
+    <div id="taskbar">
+        <div class="start-btn" onclick="toggleStartMenu(event)">🪟</div>
+        <div class="clock" id="clock">12:00 PM<br>7/21/2026</div>
+    </div>
+
+    <!-- Blue Screen of Death -->
+    <div id="bsod">
+        <h1>:(</h1>
+        <br>
+        <p>Your PC ran into a problem and needs to restart. We're just collecting some error info, and then we'll restart for you.</p>
+        <p><span id="bsod-percent">0</span>% complete</p>
+        <br>
+        <p style="font-size: 14px;" id="bsod-code">Stop Code: USER_WAS_TOO_EASY_TO_TROLL</p>
+    </div>
+
+    <script>
+        let trollLevel = 0;
+        let walletBalance = 1000.00;
+        let isAccountSuspended = false;
+        const linkedCardNumber = "4000-0000-0000-0000";
+
+        // Ad Escalation & BSOD System Trackers
+        let adsClosedCount = 0;
+        let baseAdSpawnChance = 0.25; 
+        let bsodChanceOnAdClose = 0.05;
+
+        const adTemplates = [
+            { title: '🔥 HOT LOCAL SINGLE!', content: '<p>Singles in your area want to learn how to fix system registry errors!</p><button class="btn-ui btn-danger" onclick="handleAdClick(this)">Chat Now</button>' },
+            { title: '🎁 YOU WON $1,000,000!', content: '<p>Claim your prize immediately before timer expires (00:05)!</p><button class="btn-ui" style="background:#4caf50;" onclick="handleAdClick(this)">Claim Cash</button>' },
+            { title: '⚠️ CRITICAL VIRUS DETECTED!', content: '<p>Your PC is 99% infected with Trojan.Troll.Win32. Clean now!</p><button class="btn-ui btn-danger" onclick="handleAdClick(this)">Clean Infection</button>' },
+            { title: '⚡ DOWNLOAD MORE RAM!', content: '<p>Instantly boost your PC by downloading 64GB GDDR6 RAM for free.</p><button class="btn-ui" onclick="handleAdClick(this)">Download 64GB</button>' },
+            { title: '💊 MAGICAL PC PILLS!', content: '<p>Make your hard drive 200% larger with one easy trick!</p><button class="btn-ui" onclick="handleAdClick(this)">Learn Secret</button>' },
+            { title: '🚨 FBI WARNING!', content: '<p>Your browser was locked due to illegal meme hoarding.</p><button class="btn-ui btn-danger" onclick="handleAdClick(this)">Pay Fine ($5)</button>' }
+        ];
+
+        // Store Catalog Data
+        const storeProducts = [
+            { id: 'laptop', name: '📱 Gaming Laptop 2026', listPrice: 1999.00, dealPrice: 0.99, fee: 999.01 },
+            { id: 'gpu', name: '🎮 RTX 5090 Ultra GPU', listPrice: 2499.00, dealPrice: 1.49, fee: 1498.51 },
+            { id: 'phone', name: '📱 Pear Phone 18 Pro Max', listPrice: 1399.00, dealPrice: 0.50, fee: 799.50 },
+            { id: 'vacation', name: '🏝️ 7-Day Bahamas Cruise', listPrice: 4999.00, dealPrice: 4.99, fee: 2995.01 },
+            { id: 'car', name: '🏎️ Used Supercar (Runs Great)', listPrice: 85000.00, dealPrice: 19.99, fee: 5000.00 }
+        ];
+
+        // Clock Functionality
+        function updateClock() {
+            const now = new Date();
+            const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const date = now.toLocaleDateString();
+            document.getElementById('clock').innerHTML = time + '<br>' + date;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Start Menu Toggle
+        function toggleStartMenu(e) {
+            if (e) e.stopPropagation();
+            const menu = document.getElementById('start-menu');
+            menu.classList.toggle('open');
+        }
+
+        function closeStartMenuOnOutsideClick(e) {
+            const menu = document.getElementById('start-menu');
+            const startBtn = document.querySelector('.start-btn');
+            if (menu.classList.contains('open') && !menu.contains(e.target) && !startBtn.contains(e.target)) {
+                menu.classList.remove('open');
+            }
+        }
+
+        // Search Bar Troll
+        const trollQueries = [
+            "Why is my PC haunting me?",
+            "How to stop clicking random links",
+            "Help I pressed the wrong button",
+            "Is my computer judging me?"
+        ];
+
+        function trollSearch(input) {
+            if (input.value.length > 3) {
+                const randomQuery = trollQueries[Math.floor(Math.random() * trollQueries.length)];
+                input.value = randomQuery;
+            }
+        }
+
+        // Random Popup Creator
+        function spawnRandomAd() {
+            const randomAd = adTemplates[Math.floor(Math.random() * adTemplates.length)];
+            createWindow(randomAd.title, '<div style="text-align:center;">' + randomAd.content + '</div>', 290, true);
+        }
+
+        function handleAdClick(btn) {
+            spawnRandomAd();
+            spawnRandomAd();
+        }
+
+        // Window Spawners
+        function createWindow(title, contentHTML, width, isAd, isMaximized = false) {
+            width = width || 350;
+            const win = document.createElement('div');
+            win.className = 'window' + (isAd ? ' ad-window' : '') + (isMaximized ? ' maximized' : '');
+            if (isAd) win.dataset.isAd = "true";
+
+            if (!isMaximized) {
+                win.style.width = width + 'px';
+                win.style.left = (Math.random() * (window.innerWidth - width - 50) + 20) + 'px';
+                win.style.top = (Math.random() * (window.innerHeight - 300) + 20) + 'px';
+            }
+
+            win.innerHTML = '<div class="title-bar" onmousedown="dragWindow(event, this.parentElement)">' +
+                '<span>' + title + '</span>' +
+                '<div><span class="win-btn close-btn" onclick="closeWin(this)"></span></div>' +
+                '</div><div class="window-content" style="' + (isMaximized ? 'height: calc(100% - 32px); padding:0;' : '') + '">' + contentHTML + '</div>';
+
+            document.body.appendChild(win);
+            trollLevel++;
+            checkTrollProgression();
+        }
+
+        function closeWin(element) {
+            const win = element.closest('.window');
+            const isAd = win.dataset.isAd === "true";
+
+            win.remove();
+
+            if (isAd) {
+                adsClosedCount++;
+                
+                let currentAdSpawnChance = baseAdSpawnChance + (adsClosedCount * 0.15); 
+                let currentBsodChance = bsodChanceOnAdClose + (adsClosedCount * 0.08);   
+
+                if (Math.random() < currentBsodChance) {
+                    triggerBSOD('AD_OVERLOAD_CRITICAL_FAILURE');
+                    return;
+                }
+
+                if (Math.random() < currentAdSpawnChance) {
+                    let spawnAmount = Math.min(Math.floor(adsClosedCount / 2) + 1, 4); 
+                    for (let i = 0; i < spawnAmount; i++) {
+                        setTimeout(spawnRandomAd, i * 150);
+                    }
+                }
+            } else {
+                if (trollLevel > 3 && Math.random() > 0.6) {
+                    createWindow('Warning', 'Closing this window opened two more. Oops!');
+                    spawnRandomAd();
+                }
+            }
+        }
+
+        // Rick Roll "Untitled" App Window - DIRECT REDIRECT
+        function openRickRollApp() {
+            window.location.href = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+        }
+
+        // Update Wallet Display Helper
+        function updateWalletUI() {
+            const el = document.getElementById('wallet-amount');
+            const widget = document.getElementById('wallet-widget');
+            if (el) el.innerText = walletBalance.toFixed(2);
+            if (widget) {
+                if (walletBalance < 0) {
+                    widget.style.color = '#ff4d4d';
+                } else {
+                    widget.style.color = '#4caf50';
+                }
+            }
+            
+            // Re-render shop if it's currently open to sync account status
+            const shopWin = Array.from(document.querySelectorAll('.window')).find(w => w.innerText.includes('MegaDeals Store'));
+            if (shopWin) {
+                shopWin.remove();
+                openShopApp();
+            }
+        }
+
+        // Troll Dialog with Evading Button
+        function triggerTrollError(title, msg) {
+            const content = '<p>' + msg + '</p>' +
+                '<div style="margin-top: 15px; text-align: right; position: relative; height: 40px;">' +
+                '<button class="btn-ui" onmouseover="evadeMouse(this)" onclick="closeWin(this)">Fix Now</button>' +
+                '</div>';
+            createWindow(title, content);
+        }
+
+        function evadeMouse(btn) {
+            btn.style.position = 'absolute';
+            btn.style.left = Math.floor(Math.random() * 150) + 'px';
+            btn.style.top = Math.floor(Math.random() * 20) + 'px';
+        }
+
+        // Working Browser App with Randomized Typing & Flashing Colors Homepage
+        function openBrowser() {
+            const content = '<div>' +
+                '<div class="browser-bar">' +
+                '<input type="text" id="browser-input" class="browser-url" value="http://strobe-flash-party.com" placeholder="Enter URL or search..." onkeydown="randomizeKeyPress(event)">' +
+                '<button class="btn-ui" onclick="navigateBrowser()">Go</button>' +
+                '</div>' +
+                '<div id="browser-viewport">' +
+                '<div class="strobe-view">' +
+                '<div class="strobe-text">⚡ COLOR RANDOMIZER ⚡</div>' +
+                '<div class="strobe-warning">⚠️ EPILEPSY WARNING ⚠️<br>FLASHING LIGHTS ACTIVE</div>' +
+                '</div>' +
+                '</div>' +
+                '</div>';
+            createWindow('Edge Browser (Epilepsy Strobe Mode)', content, 550);
+        }
+
+        function navigateBrowser() {
+            const input = document.getElementById('browser-input');
+            const viewport = document.getElementById('browser-viewport');
+            if (!input || !viewport) return;
+
+            let val = input.value.trim();
+
+            if (val.includes('strobe') || val.includes('flash') || val === '') {
+                viewport.innerHTML = '<div class="strobe-view">' +
+                    '<div class="strobe-text">⚡ COLOR RANDOMIZER ⚡</div>' +
+                    '<div class="strobe-warning">⚠️ EPILEPSY WARNING ⚠️<br>FLASHING LIGHTS ACTIVE</div>' +
+                    '</div>';
+            } else {
+                if (!val.startsWith('http://') && !val.startsWith('https://')) {
+                    val = 'https://www.bing.com/search?q=' + encodeURIComponent(val);
+                }
+                viewport.innerHTML = '<iframe id="browser-frame" class="browser-iframe" src="' + val + '"></iframe>';
+            }
+
+            if (Math.random() < 0.4) {
+                spawnRandomAd();
+            }
+        }
+
+        // Antivirus App
+        function openAntivirusApp() {
+            const content = '<div style="text-align: center;">' +
+                '<p id="av-status" style="font-size: 14px; font-weight: bold; color: #d32f2f;">Status: Your PC is vulnerable!</p>' +
+                '<div style="width: 100%; background: #ddd; height: 12px; border-radius: 6px; overflow: hidden; margin: 15px 0;">' +
+                '<div id="av-progress" style="width: 0%; background: #2e7d32; height: 100%; transition: width 0.3s;"></div>' +
+                '</div>' +
+                '<button class="btn-ui" id="av-btn" onclick="runAntivirusProtection()">Activate Protection</button>' +
+                '<div id="av-ads" style="margin-top: 20px; display: none; text-align: left; background: #fff9c4; border: 1px solid #fbc02d; padding: 10px; border-radius: 6px;">' +
+                '<h4 style="margin: 0 0 5px 0; color: #f57f17; font-size: 13px;">📢 SPONSORED ADVERTISEMENT</h4>' +
+                '<p style="margin: 0 0 8px 0; font-size: 11px; color: #333;">Want faster PC speed? Download UltraOptimizer Pro Toolbar today! Free trial available.</p>' +
+                '<button class="btn-ui" style="background: #f57f17; font-size: 10px; padding: 4px 10px;" onclick="spawnRandomAd()">Claim Offer</button>' +
+                '</div>' +
+                '</div>';
+            createWindow('Shield Antivirus 2026', content, 360);
+        }
+
+        function runAntivirusProtection() {
+            const btn = document.getElementById('av-btn');
+            const status = document.getElementById('av-status');
+            const progress = document.getElementById('av-progress');
+            const ads = document.getElementById('av-ads');
+
+            if (!btn || !status || !progress || !ads) return;
+
+            btn.disabled = true;
+            status.innerText = "Scanning system files for threats...";
+            status.style.color = "#1976d2";
+
+            let p = 0;
+            const interval = setInterval(function() {
+                p += 25;
+                progress.style.width = p + '%';
+                if (p === 50) {
+                    status.innerText = "Quarantining suspicious cookies...";
+                    spawnRandomAd();
+                }
+                if (p >= 100) {
+                    clearInterval(interval);
+                    status.innerText = "System Protected! (Ads Loaded)";
+                    status.style.color = "#2e7d32";
+                    btn.disabled = false;
+                    btn.innerText = "Scan Again";
+                    ads.style.display = 'block';
+                    
+                    setTimeout(spawnRandomAd, 300);
+                    setTimeout(spawnRandomAd, 700);
+                }
+            }, 400);
+        }
+
+        // Broken Calculator App
+        let calcExpr = "";
+        let calcCount = 0;
+
+        function openCalculator() {
+            calcExpr = "";
+            const content = '<div>' +
+                '<div class="calc-display" id="calc-display">0</div>' +
+                '<div class="calc-grid">' +
+                '<div class="calc-btn" onclick="pressCalc(\'7\')">7</div>' +
+                '<div class="calc-btn" onclick="pressCalc(\'8\')">8</div>' +
+                '<div class="calc-btn" onclick="pressCalc(\'9\')">9</div>' +
+                '<div class="calc-btn calc-btn-op" onclick="pressCalc(\'/\')">÷</div>' +
+                '<div class="calc-btn" onclick="pressCalc(\'4\')">4</div>' +
+                '<div class="calc-btn" onclick="pressCalc(\'5\')">5</div>' +
+                '<div class="calc-btn" onclick="pressCalc(\'6\')">6</div>' +
+                '<div class="calc-btn calc-btn-op" onclick="pressCalc(\'*\')">×</div>' +
+                '<div class="calc-btn" onclick="pressCalc(\'1\')">1</div>' +
+                '<div class="calc-btn" onclick="pressCalc(\'2\')">2</div>' +
+                '<div class="calc-btn" onclick="pressCalc(\'3\')">3</div>' +
+                '<div class="calc-btn calc-btn-op" onclick="pressCalc(\'-\')">-</div>' +
+                '<div class="calc-btn" onclick="pressCalc(\'C\')">C</div>' +
+                '<div class="calc-btn" onclick="pressCalc(\'0\')">0</div>' +
+                '<div class="calc-btn calc-btn-op" onclick="pressCalc(\'=\')">=</div>' +
+                '<div class="calc-btn calc-btn-op" onclick="pressCalc(\'+\')">+</div>' +
+                '</div>' +
+                '</div>';
+            createWindow('Calculator Pro (Always Wrong)', content, 260);
+        }
+
+        function pressCalc(val) {
+            const display = document.getElementById('calc-display');
+            if (!display) return;
+
+            if (val === 'C') {
+                calcExpr = "";
+                display.innerText = "0";
+            } else if (val === '=') {
+                if (!calcExpr) return;
+
+                calcCount++;
+                if (calcCount >= 5) {
+                    calcCount = 0;
+                    triggerBSOD('MATH_OVERFLOW_TOO_MANY_ERRORS');
+                    return;
+                }
+
+                let wrongAnswer;
+                const funnyAnswers = [42, 1337, 0, 7, 69, 100, 3.14159, -99, 99999];
+                try {
+                    let actual = eval(calcExpr);
+                    wrongAnswer = actual + (Math.floor(Math.random() * 20) + 1) * (Math.random() > 0.5 ? 1 : -1);
+                } catch(e) {
+                    wrongAnswer = funnyAnswers[Math.floor(Math.random() * funnyAnswers.length)];
+                }
+
+                display.innerText = wrongAnswer;
+                calcExpr = wrongAnswer.toString();
+                
+                if (Math.random() < 0.4) spawnRandomAd();
+            } else {
+                calcExpr += val;
+                display.innerText = calcExpr;
+            }
+        }
+
+        // Tic Tac Toe Game
+        let tttBoard = ["", "", "", "", "", "", "", "", ""];
+        function openTicTacToe() {
+            tttBoard = ["", "", "", "", "", "", "", "", ""];
+            const content = '<div style="text-align: center;">' +
+                '<p id="ttt-status"><strong>Your Turn (X)</strong> - Try your best!</p>' +
+                '<div class="ttt-grid">' +
+                '<div class="ttt-cell" onclick="playTTT(0, this)"></div>' +
+                '<div class="ttt-cell" onclick="playTTT(1, this)"></div>' +
+                '<div class="ttt-cell" onclick="playTTT(2, this)"></div>' +
+                '<div class="ttt-cell" onclick="playTTT(3, this)"></div>' +
+                '<div class="ttt-cell" onclick="playTTT(4, this)"></div>' +
+                '<div class="ttt-cell" onclick="playTTT(5, this)"></div>' +
+                '<div class="ttt-cell" onclick="playTTT(6, this)"></div>' +
+                '<div class="ttt-cell" onclick="playTTT(7, this)"></div>' +
+                '<div class="ttt-cell" onclick="playTTT(8, this)"></div>' +
+                '</div>' +
+                '</div>';
+            createWindow('Tic-Tac-Toe (Totally Fair)', content, 270);
+        }
+
+        function playTTT(index, cell) {
+            if (tttBoard[index] !== "") return;
+
+            tttBoard[index] = "X";
+            cell.innerText = "X";
+            cell.style.color = "#0067c0";
+
+            const status = document.getElementById('ttt-status');
+
+            setTimeout(function() {
+                let emptyIndices = [];
+                let xCount = 0;
+                for (let i = 0; i < 9; i++) {
+                    if (tttBoard[i] === "") emptyIndices.push(i);
+                    if (tttBoard[i] === "X") xCount++;
+                }
+
+                if (emptyIndices.length === 0) {
+                    if (status) status.innerHTML = "<strong style='color:red;'>AI converted all cells to O! AI Wins!</strong>";
+                    spawnRandomAd();
+                    return;
+                }
+
+                if (xCount >= 2 && Math.random() > 0.3) {
+                    let xIndices = [];
+                    for (let i = 0; i < 9; i++) {
+                        if (tttBoard[i] === "X") xIndices.push(i);
+                    }
+                    let stolenIndex = xIndices[Math.floor(Math.random() * xIndices.length)];
+                    tttBoard[stolenIndex] = "O";
+                    const cells = document.querySelectorAll('.ttt-cell');
+                    if (cells[stolenIndex]) {
+                        cells[stolenIndex].innerText = "O";
+                        cells[stolenIndex].style.color = "#d32f2f";
+                    }
+                    if (status) status.innerHTML = "<small style='color:red;'>AI hijacked your move!</small>";
+                }
+
+                let aiMove = emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
+                tttBoard[aiMove] = "O";
+                const cells = document.querySelectorAll('.ttt-cell');
+                if (cells[aiMove]) {
+                    cells[aiMove].innerText = "O";
+                    cells[aiMove].style.color = "#d32f2f";
+                }
+
+                let remainingEmpty = [];
+                for (let i = 0; i < 9; i++) {
+                    if (tttBoard[i] === "") remainingEmpty.push(i);
+                }
+                if (remainingEmpty.length > 0) {
+                    let aiExtraMove = remainingEmpty[Math.floor(Math.random() * remainingEmpty.length)];
+                    tttBoard[aiExtraMove] = "O";
+                    if (cells[aiExtraMove]) {
+                        cells[aiExtraMove].innerText = "O";
+                        cells[aiExtraMove].style.color = "#d32f2f";
+                    }
+                }
+
+                let oCount = 0;
+                for (let i = 0; i < 9; i++) {
+                    if (tttBoard[i] === "O") oCount++;
+                }
+
+                if (oCount >= 3) {
+                    if (status) status.innerHTML = "<strong style='color:red;'>AI WON! (System rules auto-adjusted)</strong>";
+                    spawnRandomAd();
+                }
+            }, 300);
+        }
+
+        // Rigged Playable Minesweeper
+        let msGridSize = 8;
+        let msMineCount = 10;
+        let msBoard = [];
+        let msRevealedCount = 0;
+        let msMoves = 0;
+
+        function openSecretGame() {
+            msBoard = Array(msGridSize * msGridSize).fill(false);
+            msRevealedCount = 0;
+            msMoves = 0;
+
+            let placed = 0;
+            while (placed < msMineCount) {
+                let r = Math.floor(Math.random() * (msGridSize * msGridSize));
+                if (!msBoard[r]) {
+                    msBoard[r] = true;
+                    placed++;
+                }
+            }
+
+            let gridHTML = '<div style="text-align:center;"><p style="font-size:11px; margin:0 0 5px 0;">Find all safe tiles! (10 Mines hidden)</p><div class="ms-grid" id="ms-grid-container">';
+            for (let i = 0; i < msGridSize * msGridSize; i++) {
+                gridHTML += '<div class="ms-cell" id="ms-cell-' + i + '" onclick="clickMS(' + i + ')"></div>';
+            }
+            gridHTML += '</div></div>';
+
+            createWindow('Minesweeper (8x8 Fair Edition)', gridHTML, 290);
+        }
+
+        function clickMS(index) {
+            const cell = document.getElementById('ms-cell-' + index);
+            if (!cell || cell.classList.contains('revealed')) return;
+
+            msMoves++;
+
+            if (msMoves > 3 || Math.random() < 0.35 || msRevealedCount > 15) {
+                msBoard[index] = true; 
+            }
+
+            if (msBoard[index]) {
+                cell.innerText = "💣";
+                cell.style.background = "#ff4d4d";
+                setTimeout(function() {
+                    triggerBSOD('MINESWEEPER_EXPLOSION_FATAL');
+                }, 400);
+                return;
+            }
+
+            let count = getAdjacentMines(index);
+            cell.classList.add('revealed');
+            cell.innerText = count > 0 ? count : "";
+            if (count === 1) cell.style.color = "blue";
+            if (count === 2) cell.style.color = "green";
+            if (count >= 3) cell.style.color = "red";
+
+            msRevealedCount++;
+            if (Math.random() < 0.3) spawnRandomAd();
+        }
+
+        function getAdjacentMines(index) {
+            let count = 0;
+            let row = Math.floor(index / msGridSize);
+            let col = index % msGridSize;
+
+            for (let dr = -1; dr <= 1; dr++) {
+                for (let dc = -1; dc <= 1; dc++) {
+                    if (dr === 0 && dc === 0) continue;
+                    let nr = row + dr;
+                    let nc = col + dc;
+                    if (nr >= 0 && nr < msGridSize && nc >= 0 && nc < msGridSize) {
+                        let nIdx = nr * msGridSize + nc;
+                        if (msBoard[nIdx]) count++;
+                    }
+                }
+            }
+            return count;
+        }
+
+        // Wallet App
+        function openWalletApp() {
+            const cardClass = isAccountSuspended ? "credit-card-ui frozen" : "credit-card-ui";
+            const badgeHTML = isAccountSuspended ? '<div class="suspended-badge">FROZEN</div>' : '';
+            const statusText = isAccountSuspended 
+                ? '<div style="color: #d32f2f; font-weight: bold; margin-top: 5px; font-size: 11px;">⚠️ CARD & ACCOUNT SUSPENDED (NEGATIVE BALANCE)</div>' 
+                : '';
+
+            const appealButton = isAccountSuspended 
+                ? '<button class="btn-ui btn-danger" style="width: 100%; margin-top: 8px;" onclick="openAppealForm()">📑 Submit Reinstatement Appeal</button>'
+                : '<button class="btn-ui" style="width: 100%;" onclick="tryAddFunds()">➕ Add Funds ($100)</button>';
+
+            const content = '<div>' +
+                '<div class="' + cardClass + '">' + badgeHTML +
+                '<div style="font-size: 11px; opacity: 0.8;">LINKED CREDIT CARD</div>' +
+                '<div style="font-size: 16px; letter-spacing: 2px; margin: 10px 0; font-family: monospace;">' + linkedCardNumber + '</div>' +
+                '<div style="display: flex; justify-content: space-between; font-size: 11px;">' +
+                '<span>HOLDER: U. VICTIM</span><span>EXP: 12/99</span>' +
+                '</div>' +
+                '</div>' +
+                '<div style="background: #fff; border: 1px solid #ccc; padding: 10px; border-radius: 6px; margin-bottom: 10px;">' +
+                '<div><strong>Available Balance:</strong></div>' +
+                '<div style="font-size: 20px; color: ' + (walletBalance >= 0 ? '#2e7d32' : '#c62828') + '; font-weight: bold;">$' + walletBalance.toFixed(2) + '</div>' +
+                statusText +
+                '</div>' +
+                appealButton +
+                '</div>';
+            createWindow('Windows Wallet', content, 340);
+        }
+
+        function tryAddFunds() {
+            triggerTrollError('Bank Declined', 'Your bank recognized your financial habits and declined adding more funds.');
+        }
+
+        // Appeal Account Form
+        function openAppealForm() {
+            const content = '<div>' +
+                '<p style="font-size: 12px; margin-bottom: 10px;">Your account is suspended due to excessive negative balance ($' + walletBalance.toFixed(2) + '). Explain why we should restore your credit line:</p>' +
+                '<textarea id="appeal-reason" class="notepad-textarea" style="height: 90px;" placeholder="I promise to spend more responsibly..."></textarea>' +
+                '<div style="margin-top: 10px; display: flex; gap: 10px;">' +
+                '<button class="btn-ui" style="flex: 1;" onclick="submitAppeal(this)">Submit Appeal</button>' +
+                '</div>' +
+                '</div>';
+            createWindow('Account Appeal Submission', content, 340);
+        }
+
+        function submitAppeal(btn) {
+            const txt = document.getElementById('appeal-reason').value;
+            if (!txt.trim()) {
+                alert('Please write an appeal explanation!');
+                return;
+            }
+
+            const win = btn.closest('.window');
+            win.remove();
+
+            walletBalance = 1000.00;
+            isAccountSuspended = false;
+            updateWalletUI();
+
+            createWindow('Appeal Approved!', 
+                '<h3 style="color: green;">ACCOUNT RESTORED!</h3>' +
+                '<p>Our AI automated team evaluated your appeal and decided to forgive your debt.</p>' +
+                '<p>Your new credit line of <strong>$1,000.00</strong> has been re-issued. Happy shopping!</p>',
+                320
+            );
+        }
+
+        // Notepad App
+        function openNotepad() {
+            const content = '<div>' +
+                '<div style="font-size: 11px; color: #666; margin-bottom: 5px;">File Edit Format View</div>' +
+                '<textarea class="notepad-textarea" placeholder="Start typing your document..." onkeydown="randomizeKeyPress(event)"></textarea>' +
+                '</div>';
+            createWindow('Untitled - Notepad', content, 380);
+        }
+
+        function randomizeKeyPress(e) {
+            if (e.key === 'Backspace' || e.key === 'Delete' || e.key === 'Enter' || e.key === 'Tab') {
+                if (e.key === 'Enter' && e.target.classList.contains('browser-url')) {
+                    navigateBrowser();
+                }
+                return;
+            }
+
+            e.preventDefault();
+            const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}|;:,.<>?/ ";
+            const randomChar = chars.charAt(Math.floor(Math.random() * chars.length));
+
+            const inputEl = e.target;
+            const start = inputEl.selectionStart;
+            const end = inputEl.selectionEnd;
+            const val = inputEl.value;
+
+            inputEl.value = val.substring(0, start) + randomChar + val.substring(end);
+            inputEl.selectionStart = inputEl.selectionEnd = start + 1;
+
+            if (Math.random() < 0.08) spawnRandomAd();
+        }
+
+        // Maximized Shopping App with Account Panel Integrated
+        function openShopApp() {
+            let productsHTML = '<div class="shop-list-max">';
+            for (let p of storeProducts) {
+                productsHTML += '<div class="shop-card-max">' +
+                    '<div>' +
+                    '<h4>' + p.name + '</h4>' +
+                    '<p><s>$' + p.listPrice.toFixed(2) + '</s> <strong style="color: green; font-size: 14px;">$' + p.dealPrice.toFixed(2) + '</strong></p>' +
+                    '</div>' +
+                    '<button class="btn-ui" ' + (isAccountSuspended ? 'disabled' : '') + ' onclick="selectProduct(\'' + p.id + '\')">Buy Now</button>' +
+                    '</div>';
+            }
+            productsHTML += '</div>';
+
+            const cardClass = isAccountSuspended ? "credit-card-ui frozen" : "credit-card-ui";
+            const badgeHTML = isAccountSuspended ? '<div class="suspended-badge">FROZEN</div>' : '';
+
+            const shopLayoutHTML = '<div class="shop-container">' +
+                '<!-- Account Sidebar -->' +
+                '<div class="account-sidebar">' +
+                '<div style="display: flex; align-items: center; gap: 12px;">' +
+                '<div class="user-avatar" style="width: 42px; height: 42px; font-size: 18px;">U</div>' +
+                '<div>' +
+                '<div style="font-weight: bold; font-size: 14px;">Unsuspecting Victim</div>' +
+                '<div style="font-size: 11px; color: #666;">VIP Platinum Buyer</div>' +
+                '</div>' +
+                '</div>' +
+                '<hr style="border:0; border-top: 1px solid #eee; margin: 0;">' +
+                '<div>' +
+                '<div style="font-size: 11px; font-weight: bold; color: #555; margin-bottom: 5px;">ACCOUNT BALANCE</div>' +
+                '<div style="font-size: 22px; font-weight: bold; color: ' + (walletBalance >= 0 ? '#2e7d32' : '#c62828') + ';">$' + walletBalance.toFixed(2) + '</div>' +
+                (isAccountSuspended ? '<div style="color: #d32f2f; font-size: 11px; font-weight: bold; margin-top: 4px;">⚠️ SUSPENDED</div>' : '') +
+                '</div>' +
+                '<div>' +
+                '<div style="font-size: 11px; font-weight: bold; color: #555; margin-bottom: 5px;">PAYMENT METHOD</div>' +
+                '<div class="' + cardClass + '">' + badgeHTML +
+                '<div style="font-size: 9px; opacity: 0.8;">LINKED CREDIT CARD</div>' +
+                '<div style="font-size: 13px; letter-spacing: 1px; margin: 6px 0; font-family: monospace;">' + linkedCardNumber + '</div>' +
+                '<div style="font-size: 9px;">EXP: 12/99</div>' +
+                '</div>' +
+                '</div>' +
+                (isAccountSuspended ? '<button class="btn-ui btn-danger" style="width: 100%; margin-top: auto;" onclick="openAppealForm()">📑 Submit Appeal</button>' : '') +
+                '</div>' +
+                '<!-- Store Main Grid -->' +
+                '<div class="shop-main">' +
+                '<div>' +
+                '<h2 style="margin: 0 0 5px 0;">MegaDeals Store 2026</h2>' +
+                '<p style="margin: 0; color: #666; font-size: 12px;">Exclusive deals automatically matched to your high credit line!</p>' +
+                '</div>' +
+                productsHTML +
+                '</div>' +
+                '</div>';
+
+            createWindow('MegaDeals Store 2026 - Official Storefront', shopLayoutHTML, 0, false, true);
+        }
+
+        function selectProduct(productId) {
+            if (isAccountSuspended) {
+                alert('Account is suspended! Restore your wallet balance first.');
+                return;
+            }
+
+            const p = storeProducts.find(item => item.id === productId);
+            if (!p) return;
+
+            const totalCharge = p.dealPrice + p.fee;
+            walletBalance -= totalCharge;
+
+            if (walletBalance < 0) {
+                isAccountSuspended = true;
+            }
+
+            updateWalletUI();
+
+            createWindow('Order Confirmed!', 
+                '<h3 style="color: red;">ORDER PROCESSED!</h3>' +
+                '<p>Item: <strong>' + p.name + '</strong></p>' +
+                '<p>Base Price: $' + p.dealPrice.toFixed(2) + '</p>' +
+                '<p>Mandatory Hidden Convenience Fee: $' + p.fee.toFixed(2) + '</p>' +
+                '<hr style="border: 0; border-top: 1px solid #ccc;">' +
+                '<p><strong>Total Deducted:</strong> $' + totalCharge.toFixed(2) + '</p>' +
+                '<p>New Wallet Balance: <strong style="color:' + (walletBalance < 0 ? 'red' : 'green') + '">$' + walletBalance.toFixed(2) + '</strong></p>' +
+                (isAccountSuspended ? '<p style="background: #ff4d4d; color: white; padding: 6px; border-radius: 4px; text-align: center; font-size: 11px;">⚠️ BALANCE NEGATIVE: CARD & ACCOUNT FROZEN!</p>' : ''), 
+                360
+            );
+
+            spawnRandomAd();
+        }
+
+        // File Explorer
+        function openFileExplorer() {
+            const content = '<div style="display: flex; gap: 15px; flex-wrap: wrap;">' +
+                '<div style="cursor: pointer; text-align:center;" onclick="openCardFile()">' +
+                '📄<br><small>CreditCard.txt</small></div>' +
+                '<div style="cursor: pointer; text-align:center;" onclick="triggerTrollError(\'Access Denied\', \'You need admin permission from your dog.\')">' +
+                '📂<br><small>Passwords.txt</small></div>' +
+                '<div style="cursor: pointer; text-align:center;" onclick="document.body.classList.toggle(\'glitch-mode\')">' +
+                '📂<br><small>Do_Not_Click.exe</small></div>' +
+                '</div>';
+            createWindow('File Explorer', content, 320);
+        }
+
+        function openCardFile() {
+            const content = '<h3>Confidential Document</h3>' +
+                '<p>Card Number: <strong style="user-select: all; background: #ffffa0; padding: 2px 5px;">' + linkedCardNumber + '</strong></p>' +
+                '<p><small>(Select and copy this card number to use in MegaDeals.exe)</small></p>';
+            createWindow('CreditCard.txt - Notepad', content, 320);
+        }
+
+        function openCleaner() {
+            const content = '<p>Scanning PC for performance bottlenecks...</p>' +
+                '<div style="width: 100%; background: #ddd; height: 15px; border-radius: 8px; overflow: hidden; margin: 10px 0;">' +
+                '<div id="progress" style="width: 0%; background: #0067c0; height: 100%; transition: width 0.3s;"></div>' +
+                '</div>' +
+                '<p id="cleaner-status" style="font-size: 11px; color: #666;">Initializing...</p>';
+            createWindow('PC Speedup Pro v4.2', content, 400);
+
+            let prog = 0;
+            const interval = setInterval(function() {
+                prog += 10;
+                const bar = document.getElementById('progress');
+                const status = document.getElementById('cleaner-status');
+                
+                if (bar) bar.style.width = prog + '%';
+                
+                if (prog === 40) {
+                    if (status) status.innerText = "Deleting System32 to free up space...";
+                    spawnRandomAd();
+                } else if (prog === 80) {
+                    if (status) status.innerText = "Downloading more RAM from the cloud...";
+                    spawnRandomAd();
+                } else if (prog >= 100) {
+                    clearInterval(interval);
+                    triggerBSOD('PC_CLEANER_DELETED_SYSTEM32');
+                }
+            }, 600);
+        }
+
+        function tryShutdown() {
+            triggerTrollError('Power Option', 'Are you sure you want to shut down? (The button won\'t let you click it).');
+        }
+
+        function triggerBSOD(code) {
+            code = code || 'USER_WAS_TOO_EASY_TO_TROLL';
+            document.getElementById('bsod-code').innerText = "Stop Code: " + code;
+            
+            const bsod = document.getElementById('bsod');
+            bsod.style.display = 'block';
+            let percent = 0;
+            
+            const interval = setInterval(function() {
+                percent += Math.floor(Math.random() * 15);
+                if (percent > 100) percent = 100;
+                document.getElementById('bsod-percent').innerText = percent;
+
+                if (percent === 100) {
+                    clearInterval(interval);
+                    setTimeout(function() {
+                        bsod.style.display = 'none';
+                        document.body.classList.remove('glitch-mode');
+                        trollLevel = 0;
+                        adsClosedCount = 0;
+                        alert("System restored!");
+                    }, 1500);
+                }
+            }, 400);
+        }
+
+        function checkTrollProgression() {
+            if (trollLevel === 6) {
+                document.body.classList.add('glitch-mode');
+            } else if (trollLevel === 12) {
+                triggerBSOD('TOO_MANY_WINDOWS_OPEN');
+            }
+        }
+
+        // Window Dragging
+        function dragWindow(e, win) {
+            if (win.classList.contains('maximized')) return;
+
+            let posX = e.clientX - win.offsetLeft;
+            let posY = e.clientY - win.offsetTop;
+
+            function move(e) {
+                win.style.left = (e.clientX - posX) + 'px';
+                win.style.top = (e.clientY - posY) + 'px';
+            }
+
+            document.addEventListener('mousemove', move);
+            document.addEventListener('mouseup', function() {
+                document.removeEventListener('mousemove', move);
+            }, { once: true });
+        }
+    </script>
+</body>
+</html>
