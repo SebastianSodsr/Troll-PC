@@ -18,6 +18,7 @@
             height: 100vh;
             overflow: hidden;
             background: #005a9e;
+            transition: filter 0.3s;
         }
 
         /* Desktop Container */
@@ -295,15 +296,114 @@
             overflow-y: auto;
         }
 
+        /* Get A Job Styling */
+        .job-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .job-progress-bg {
+            width: 100%;
+            background: #eee;
+            height: 16px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+        }
+
+        .job-progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50, #81c784);
+            transition: width 1s linear;
+        }
+
+        /* Settings App Controls */
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .setting-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .setting-title {
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .setting-desc {
+            font-size: 11px;
+            color: #666;
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 22px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #ccc;
+            transition: .3s;
+            border-radius: 22px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #0067c0;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(22px);
+        }
+
         /* UI Controls */
         .btn-ui {
-            padding: 6px 16px;
+            padding: 8px 18px;
             background: #0067c0;
             color: white;
             border: none;
             border-radius: 4px;
             cursor: pointer;
             font-size: 12px;
+            font-weight: bold;
         }
 
         .btn-ui:hover { background: #005a9e; }
@@ -343,7 +443,7 @@
             grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
             gap: 15px;
             overflow-y: auto;
-            max-height: calc(100vh - 160px);
+            max-height: calc(100vh - 180px);
             padding-right: 5px;
         }
 
@@ -358,6 +458,16 @@
             box-shadow: 0 2px 5px rgba(0,0,0,0.05);
         }
 
+        .shop-card-max.sub-card {
+            border: 2px solid #e94560;
+            background: #fff0f3;
+        }
+
+        .shop-card-max.pro-card {
+            border: 2px solid #ffd700;
+            background: #fffdf0;
+        }
+
         .shop-card-max h4 {
             margin: 0 0 8px 0;
             font-size: 14px;
@@ -367,15 +477,6 @@
             margin: 0 0 12px 0;
             font-size: 12px;
             color: #666;
-        }
-
-        .shop-input {
-            width: 100%;
-            padding: 8px;
-            margin: 8px 0;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            user-select: text;
         }
 
         .credit-card-ui {
@@ -415,6 +516,11 @@
             font-size: 14px;
             outline: none;
             user-select: text;
+        }
+
+        /* Clean Input for Forms */
+        .clean-input {
+            user-select: text !important;
         }
 
         /* Browser Styling */
@@ -605,9 +711,17 @@
         #bsod h1 { font-size: 120px; margin: 0; }
         #bsod p { font-size: 22px; line-height: 1.5; }
 
-        /* Inverted Screen Glitch */
+        /* Modes */
         .glitch-mode {
             filter: invert(100%) hue-rotate(180deg) !important;
+        }
+
+        .battery-saver-mode {
+            filter: brightness(10%) contrast(200%) !important;
+        }
+
+        .high-contrast-mode {
+            filter: contrast(300%) hue-rotate(90deg) !important;
         }
     </style>
 </head>
@@ -618,6 +732,10 @@
 
     <!-- Desktop -->
     <div id="desktop">
+        <div class="icon" onclick="openJobApp()">
+            <div class="icon-svg">💼</div>
+            <div>GetAJob.exe</div>
+        </div>
         <div class="icon" onclick="openBrowser()">
             <div class="icon-svg">🌐</div>
             <div>Browser</div>
@@ -658,6 +776,10 @@
             <div class="icon-svg">💣</div>
             <div>Minesweeper</div>
         </div>
+        <div class="icon" onclick="openSettingsApp()">
+            <div class="icon-svg">⚙️</div>
+            <div>Settings</div>
+        </div>
         <div class="icon" onclick="openRickRollApp()">
             <div class="icon-svg">🎵</div>
             <div>Untitled</div>
@@ -670,6 +792,10 @@
         
         <div class="start-section-title">Pinned Apps</div>
         <div class="start-grid">
+            <div class="start-item" onclick="openJobApp()">
+                <div class="start-item-icon">💼</div>
+                <div>Get A Job</div>
+            </div>
             <div class="start-item" onclick="openBrowser()">
                 <div class="start-item-icon">🌐</div>
                 <div>Browser</div>
@@ -689,6 +815,10 @@
             <div class="start-item" onclick="openShopApp()">
                 <div class="start-item-icon">🛍️</div>
                 <div>Mega Deals</div>
+            </div>
+            <div class="start-item" onclick="openSettingsApp()">
+                <div class="start-item-icon">⚙️</div>
+                <div>Settings</div>
             </div>
             <div class="start-item" onclick="openNotepad()">
                 <div class="start-item-icon">📝</div>
@@ -720,7 +850,7 @@
     <!-- Taskbar -->
     <div id="taskbar">
         <div class="start-btn" onclick="toggleStartMenu(event)">🪟</div>
-        <div class="clock" id="clock">12:00 PM<br>7/21/2026</div>
+        <div class="clock" id="clock">12:00 PM<br>8/04/2026</div>
     </div>
 
     <!-- Blue Screen of Death -->
@@ -737,7 +867,21 @@
         let trollLevel = 0;
         let walletBalance = 1000.00;
         let isAccountSuspended = false;
-        const linkedCardNumber = "4000-0000-0000-0000";
+        let currentSubTier = "Poop Tier (Free)";
+        let isProTierActive = false;
+        let priceMultiplier = 1;
+
+        // Function to generate a random 16-digit credit card formatted as XXXX-XXXX-XXXX-XXXX
+        function generateRandomCreditCard() {
+            function randGroup() {
+                return Math.floor(1000 + Math.random() * 9000).toString();
+            }
+            return randGroup() + '-' + randGroup() + '-' + randGroup() + '-' + randGroup();
+        }
+
+        // Initialize unique card number for session
+        let linkedCardNumber = generateRandomCreditCard();
+        let cardRegisteredForPro = false;
 
         // Ad Escalation & BSOD System Trackers
         let adsClosedCount = 0;
@@ -753,14 +897,27 @@
             { title: '🚨 FBI WARNING!', content: '<p>Your browser was locked due to illegal meme hoarding.</p><button class="btn-ui btn-danger" onclick="handleAdClick(this)">Pay Fine ($5)</button>' }
         ];
 
-        // Store Catalog Data
+        // MegaDeals Store Products Catalog
         const storeProducts = [
-            { id: 'laptop', name: '📱 Gaming Laptop 2026', listPrice: 1999.00, dealPrice: 0.99, fee: 999.01 },
-            { id: 'gpu', name: '🎮 RTX 5090 Ultra GPU', listPrice: 2499.00, dealPrice: 1.49, fee: 1498.51 },
-            { id: 'phone', name: '📱 Pear Phone 18 Pro Max', listPrice: 1399.00, dealPrice: 0.50, fee: 799.50 },
-            { id: 'vacation', name: '🏝️ 7-Day Bahamas Cruise', listPrice: 4999.00, dealPrice: 4.99, fee: 2995.01 },
-            { id: 'car', name: '🏎️ Used Supercar (Runs Great)', listPrice: 85000.00, dealPrice: 19.99, fee: 5000.00 }
+            { id: 'box', name: '📦 Mysterious Cardboard Box', listPrice: 20.00, dealPrice: 15.00, fee: 0, tier: "Poop Tier (Free)" },
+            { id: 'usb', name: '🔌 Used USB Cable (0.5 inch)', listPrice: 10.00, dealPrice: 2.99, fee: 0, tier: "Poop Tier (Free)" },
+            { id: 'laptop', name: '📱 Gaming Laptop 2026', listPrice: 1999.00, dealPrice: 0.99, fee: 999.01, tier: "Poop Tier (Free)" },
+            { id: 'gpu', name: '🎮 RTX 5090 Ultra GPU', listPrice: 2499.00, dealPrice: 1.49, fee: 1498.51, tier: "Poop Tier (Free)" },
+            { id: 'vipbox', name: '🎁 VIP Mega Mystery Box', listPrice: 500.00, dealPrice: 250.00, fee: 50.00, tier: "$1,000 Executive" },
+            { id: 'switch', name: '🎹 Golden Keyboard Switch', listPrice: 1200.00, dealPrice: 899.99, fee: 100.00, tier: "$1,000 Executive" },
+            { id: 'car', name: '🏎️ Used Supercar (Runs Great)', listPrice: 85000.00, dealPrice: 19.99, fee: 5000.00, tier: "$1,000 Executive" },
+            { id: 'quantum', name: '🌌 Quantum Computing Chip', listPrice: 20000.00, dealPrice: 8500.00, fee: 500.00, tier: "$10,000 Ultra VIP" }
         ];
+
+        // Subscription Plans Catalog
+        const subPlans = [
+            { id: 'poop', name: '💩 Poop Tier', price: 0, desc: 'Basic access to terrible deals.' },
+            { id: 'executive', name: '💼 Executive Plan', price: 1000.00, desc: 'Unlocks $1,000 Tier Deals & Exclusive Discounts' },
+            { id: 'ultravip', name: '🚀 Ultra VIP Plan', price: 10000.00, desc: 'Unlocks $10,000 Tier Deals & Quantum Glitches' },
+            { id: 'pro', name: '💎 Pro Tier', price: 99999.99, desc: '🔥 ULTIMATE EXPERIENCE! Everything costs 1000x more! Cannot downgrade! YIPPEE!' }
+        ];
+
+        let shopTab = 'store'; // 'store' or 'subscriptions'
 
         // Clock Functionality
         function updateClock() {
@@ -867,12 +1024,232 @@
             }
         }
 
-        // Rick Roll "Untitled" App Window - DIRECT REDIRECT
+        // GET A JOB APP (GetAJob.exe)
+        let isWorking = false;
+        let isHired = false;
+
+        function openJobApp() {
+            if (!isHired) {
+                showJobApplication();
+            } else {
+                showWorkDashboard();
+            }
+        }
+
+        function showJobApplication() {
+            const content = '<div class="job-card" style="text-align: left;">' +
+                '<h2 style="text-align: center; margin-top: 0;">💼 Job Application</h2>' +
+                '<p style="font-size: 11px; color: #666; text-align: center;">Position: Senior Data Entry Specialist ($10 / shift)</p>' +
+                '<hr style="border: 0; border-top: 1px solid #eee; margin: 10px 0;">' +
+                '<div style="margin-bottom: 10px;">' +
+                '<label style="font-size: 11px; font-weight: bold; display: block; margin-bottom: 3px;">Full Legal Name:</label>' +
+                '<input type="text" id="job-applicant-name" placeholder="Enter your full name" style="width: 100%; padding: 6px; font-size: 12px; border: 1px solid #ccc; border-radius: 4px;" onkeydown="randomizeKeyPress(event)">' +
+                '</div>' +
+                '<div style="margin-bottom: 10px;">' +
+                '<label style="font-size: 11px; font-weight: bold; display: block; margin-bottom: 3px;">Requirements & Terms:</label>' +
+                '<div style="font-size: 11px; display: flex; flex-direction: column; gap: 5px;">' +
+                '<label><input type="checkbox" id="req1"> 15+ years experience in Windows 11</label>' +
+                '<label><input type="checkbox" id="req2"> Willing to work 10-second micro-shifts</label>' +
+                '<label><input type="checkbox" id="req3"> Can type 300 words per minute</label>' +
+                '<label><input type="checkbox" id="req4"> Agree to surrender rights to desktop background</label>' +
+                '</div>' +
+                '</div>' +
+                '<button class="btn-ui" style="width: 100%; font-size: 13px; padding: 8px; margin-top: 5px;" onclick="submitJobApplication(this)">Submit Application 📄</button>' +
+                '</div>';
+            createWindow('GetAJob.exe - Application Portal', content, 380);
+        }
+
+        function submitJobApplication(btn) {
+            const nameInput = document.getElementById('job-applicant-name');
+            const req1 = document.getElementById('req1');
+            const req2 = document.getElementById('req2');
+            const req3 = document.getElementById('req3');
+            const req4 = document.getElementById('req4');
+
+            if (!nameInput || !nameInput.value.trim()) {
+                alert('Please enter your legal name to submit!');
+                return;
+            }
+            if (!req1.checked || !req2.checked || !req3.checked || !req4.checked) {
+                alert('You must accept all mandatory qualifications and conditions to be hired!');
+                return;
+            }
+
+            isHired = true;
+            const win = btn.closest('.window');
+            if (win) win.remove();
+
+            createWindow('Application Approved!', 
+                '<div style="text-align: center;">' +
+                '<h3 style="color: #2e7d32; margin-top: 0;">🎉 YOU ARE HIRED!</h3>' +
+                '<p style="font-size: 12px;">Congratulations, <strong>' + nameInput.value.trim() + '</strong>! Your application was accepted by our automated hiring tool.</p>' +
+                '<p style="font-size: 11px; color: #555;">Start your micro-shifts immediately to earn cash for your wallet.</p>' +
+                '<button class="btn-ui" style="width: 100%;" onclick="closeWin(this); showWorkDashboard();">Start Working Now 💼</button>' +
+                '</div>',
+                340
+            );
+        }
+
+        function showWorkDashboard() {
+            const content = '<div>' +
+                '<div class="job-card">' +
+                '<h2>💼 Online Gig Portal</h2>' +
+                '<p style="font-size:12px; color:#555;">Position: Senior Data Entry Specialist<br>Rate: <strong>$10.00 / 10 Sec Shift</strong></p>' +
+                '<div class="job-progress-bg"><div class="job-progress-bar" id="job-progress"></div></div>' +
+                '<p id="job-status" style="font-weight:bold; color:#0067c0; margin:10px 0;">Status: Ready for work</p>' +
+                '<button class="btn-ui" id="btn-work" style="width:100%; font-size:14px; padding:10px;" onclick="startWorkShift()">Start Work Shift 💼</button>' +
+                '</div>' +
+                '</div>';
+            createWindow('GetAJob.exe - Work From Home', content, 360);
+        }
+
+        function startWorkShift() {
+            if (isWorking) return;
+            isWorking = true;
+
+            const btn = document.getElementById('btn-work');
+            const status = document.getElementById('job-status');
+            const progress = document.getElementById('job-progress');
+
+            if (!btn || !status || !progress) return;
+
+            btn.disabled = true;
+            let timeLeft = 10;
+            status.innerText = `Working... (${timeLeft}s remaining)`;
+            progress.style.width = '0%';
+
+            setTimeout(() => { progress.style.width = '100%'; }, 50);
+
+            const timer = setInterval(() => {
+                timeLeft--;
+                if (status) status.innerText = `Working... (${timeLeft}s remaining)`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    isWorking = false;
+
+                    walletBalance += 10.00;
+                    if (walletBalance >= 0) {
+                        isAccountSuspended = false;
+                    }
+                    updateWalletUI();
+
+                    if (status) status.innerText = "Shift Complete! +$10.00 Earned 🎉";
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.innerText = "Start Another Shift 💼";
+                    }
+                    if (progress) progress.style.width = '0%';
+
+                    if (Math.random() < 0.5) {
+                        spawnRandomAd();
+                    }
+                }
+            }, 1000);
+        }
+
+        // SETTINGS APP
+        function openSettingsApp() {
+            const content = '<div>' +
+                '<h2>⚙️ Windows Control Center</h2>' +
+                '<p style="color:#666; font-size:12px; margin-bottom:15px;">Configure your personal system preferences (Use at your own risk).</p>' +
+                
+                '<div class="setting-row">' +
+                '<div class="setting-info"><span class="setting-title">Dark Mode</span><span class="setting-desc">Enable smooth dark aesthetics.</span></div>' +
+                '<label class="switch"><input type="checkbox" onchange="toggleTrollDarkMode(this)"><span class="slider"></span></label>' +
+                '</div>' +
+
+                '<div class="setting-row">' +
+                '<div class="setting-info"><span class="setting-title">Auto-Update Windows</span><span class="setting-desc">Stay safe with instant automatic patches.</span></div>' +
+                '<label class="switch"><input type="checkbox" onchange="triggerUpdateCrash()"><span class="slider"></span></label>' +
+                '</div>' +
+
+                '<div class="setting-row">' +
+                '<div class="setting-info"><span class="setting-title">Battery Saver Mode</span><span class="setting-desc">Extends battery by optimizing display output.</span></div>' +
+                '<label class="switch"><input type="checkbox" onchange="toggleBatterySaver(this)"><span class="slider"></span></label>' +
+                '</div>' +
+
+                '<div class="setting-row">' +
+                '<div class="setting-info"><span class="setting-title">Free Up Storage</span><span class="setting-desc">Automatically clean unused desktop shortcuts.</span></div>' +
+                '<button class="btn-ui btn-danger" onclick="cleanDesktopIcons(this)">Clean Desktop</button>' +
+                '</div>' +
+
+                '<div class="setting-row">' +
+                '<div class="setting-info"><span class="setting-title">High Contrast Mode</span><span class="setting-desc">Enhance readability for key UI elements.</span></div>' +
+                '<label class="switch"><input type="checkbox" onchange="toggleHighContrast(this)"><span class="slider"></span></label>' +
+                '</div>' +
+
+                '</div>';
+            createWindow('System Settings', content, 420);
+        }
+
+        function toggleTrollDarkMode(checkbox) {
+            if (checkbox.checked) {
+                document.body.classList.add('glitch-mode');
+                spawnRandomAd();
+                spawnRandomAd();
+            } else {
+                document.body.classList.remove('glitch-mode');
+            }
+        }
+
+        function triggerUpdateCrash() {
+            createWindow('Updating Windows...', 
+                '<div style="text-align:center; padding: 20px;">' +
+                '<p>Installing mandatory Windows updates (1 of 99)...</p>' +
+                '<p style="font-weight:bold; color:red;">Do NOT turn off your PC.</p>' +
+                '</div>', 
+                320
+            );
+
+            setTimeout(function() {
+                triggerBSOD('WINDOWS_UPDATE_FAILED_CRITICAL_CORRUPTION');
+            }, 2000);
+        }
+
+        function toggleBatterySaver(checkbox) {
+            if (checkbox.checked) {
+                document.body.classList.add('battery-saver-mode');
+            } else {
+                document.body.classList.remove('battery-saver-mode');
+            }
+        }
+
+        function toggleHighContrast(checkbox) {
+            if (checkbox.checked) {
+                document.body.classList.add('high-contrast-mode');
+            } else {
+                document.body.classList.remove('high-contrast-mode');
+            }
+        }
+
+        function cleanDesktopIcons(btn) {
+            const icons = document.querySelectorAll('#desktop .icon');
+            if (icons.length === 0) {
+                alert('Desktop is already clean!');
+                return;
+            }
+
+            let index = 0;
+            btn.disabled = true;
+            btn.innerText = "Cleaning...";
+
+            const interval = setInterval(function() {
+                if (index < icons.length) {
+                    icons[index].style.display = 'none';
+                    index++;
+                } else {
+                    clearInterval(interval);
+                    btn.innerText = "Done!";
+                    createWindow('Storage Cleaned', '<p>Successfully deleted all shortcuts to free up 0.002 KB!</p>');
+                }
+            }, 200);
+        }
+
         function openRickRollApp() {
             window.location.href = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
         }
 
-        // Update Wallet Display Helper
         function updateWalletUI() {
             const el = document.getElementById('wallet-amount');
             const widget = document.getElementById('wallet-widget');
@@ -884,16 +1261,18 @@
                     widget.style.color = '#4caf50';
                 }
             }
+
+            if (walletBalance < 0) {
+                isAccountSuspended = true;
+            }
             
-            // Re-render shop if it's currently open to sync account status
-            const shopWin = Array.from(document.querySelectorAll('.window')).find(w => w.innerText.includes('MegaDeals Store'));
+            const shopWin = Array.from(document.querySelectorAll('.window')).find(w => w.innerText.includes('MegaDeals Store') || w.innerText.includes('MegaDeals.exe'));
             if (shopWin) {
                 shopWin.remove();
                 openShopApp();
             }
         }
 
-        // Troll Dialog with Evading Button
         function triggerTrollError(title, msg) {
             const content = '<p>' + msg + '</p>' +
                 '<div style="margin-top: 15px; text-align: right; position: relative; height: 40px;">' +
@@ -908,7 +1287,6 @@
             btn.style.top = Math.floor(Math.random() * 20) + 'px';
         }
 
-        // Working Browser App with Randomized Typing & Flashing Colors Homepage
         function openBrowser() {
             const content = '<div>' +
                 '<div class="browser-bar">' +
@@ -949,7 +1327,6 @@
             }
         }
 
-        // Antivirus App
         function openAntivirusApp() {
             const content = '<div style="text-align: center;">' +
                 '<p id="av-status" style="font-size: 14px; font-weight: bold; color: #d32f2f;">Status: Your PC is vulnerable!</p>' +
@@ -1000,7 +1377,6 @@
             }, 400);
         }
 
-        // Broken Calculator App
         let calcExpr = "";
         let calcCount = 0;
 
@@ -1066,7 +1442,6 @@
             }
         }
 
-        // Tic Tac Toe Game
         let tttBoard = ["", "", "", "", "", "", "", "", ""];
         function openTicTacToe() {
             tttBoard = ["", "", "", "", "", "", "", "", ""];
@@ -1158,7 +1533,6 @@
             }, 300);
         }
 
-        // Rigged Playable Minesweeper
         let msGridSize = 8;
         let msMineCount = 10;
         let msBoard = [];
@@ -1247,7 +1621,8 @@
 
             const appealButton = isAccountSuspended 
                 ? '<button class="btn-ui btn-danger" style="width: 100%; margin-top: 8px;" onclick="openAppealForm()">📑 Submit Reinstatement Appeal</button>'
-                : '<button class="btn-ui" style="width: 100%;" onclick="tryAddFunds()">➕ Add Funds ($100)</button>';
+                : '<button class="btn-ui" style="width: 100%; margin-bottom: 5px;" onclick="tryAddFunds()">➕ Add Funds ($100)</button>' +
+                  '<button class="btn-ui" style="width: 100%; background: #ffd700; color: #000;" onclick="openCreditCardRegistration()">💳 Register Credit Card (For Pro Tier)</button>';
 
             const content = '<div>' +
                 '<div class="' + cardClass + '">' + badgeHTML +
@@ -1264,7 +1639,64 @@
                 '</div>' +
                 appealButton +
                 '</div>';
-            createWindow('Windows Wallet', content, 340);
+            createWindow('Windows Wallet', content, 360);
+        }
+
+        function openCreditCardRegistration() {
+            const content = '<div>' +
+                '<h3>💳 Register Credit Card Details</h3>' +
+                '<p style="font-size: 11px; color: #666;">Enter your payment details to unlock the exclusive <strong>Pro Tier</strong> in MegaDeals.exe!</p>' +
+                '<div style="margin-bottom: 8px;">' +
+                '<label style="font-size: 11px; font-weight: bold;">Card Number (16-digits):</label>' +
+                '<input type="text" id="cc-num" class="clean-input" placeholder="4532-XXXX-XXXX-XXXX" style="width:100%; padding: 6px; font-size:12px;">' +
+                '</div>' +
+                '<div style="margin-bottom: 8px;">' +
+                '<label style="font-size: 11px; font-weight: bold;">Expiration Date:</label>' +
+                '<input type="text" id="cc-exp" class="clean-input" placeholder="MM/YY" style="width:100%; padding: 6px; font-size:12px;">' +
+                '</div>' +
+                '<div style="margin-bottom: 12px;">' +
+                '<label style="font-size: 11px; font-weight: bold;">Mother\'s Maiden Name / Pet Name:</label>' +
+                '<input type="text" id="cc-sec" class="clean-input" placeholder="Security Verification" style="width:100%; padding: 6px; font-size:12px;">' +
+                '</div>' +
+                '<button class="btn-ui" style="width: 100%; background: #ffd700; color: #000;" onclick="submitCreditCardInfo(this)">Verify & Enable Pro Tier 💎</button>' +
+                '</div>';
+            createWindow('Wallet - Payment Verification', content, 360);
+        }
+
+        function submitCreditCardInfo(btn) {
+            const num = document.getElementById('cc-num').value;
+            const exp = document.getElementById('cc-exp').value;
+
+            if (!num || !exp) {
+                alert('Please fill out all required credit card fields!');
+                return;
+            }
+
+            cardRegisteredForPro = true;
+            linkedCardNumber = num.length >= 16 ? num : generateRandomCreditCard();
+            
+            // Automatically upgrade to Pro Tier once submitted
+            isProTierActive = true;
+            priceMultiplier = 1000;
+            currentSubTier = "💎 Pro Tier";
+
+            const win = btn.closest('.window');
+            if (win) win.remove();
+
+            updateWalletUI();
+
+            createWindow('PRO TIER ACTIVATED!', 
+                '<div style="text-align: center;">' +
+                '<h2 style="color: #b8860b;">💎 WELCOME TO PRO TIER!</h2>' +
+                '<p>Your credit card information was saved!</p>' +
+                '<p style="font-size: 14px; font-weight: bold; color: red;">PERK ACTIVATED: All prices in MegaDeals.exe are now 1000x MORE EXPENSIVE!</p>' +
+                '<p style="font-size: 11px; color: #666;">Note: Subscriptions are now PERMANENTLY LOCKED. You can never change plans! Yippee!</p>' +
+                '<button class="btn-ui" style="width:100%; margin-top:10px;" onclick="closeWin(this); openShopApp();">Go to MegaDeals 🛍️</button>' +
+                '</div>',
+                360
+            );
+
+            spawnRandomAd();
         }
 
         function tryAddFunds() {
@@ -1274,7 +1706,7 @@
         // Appeal Account Form
         function openAppealForm() {
             const content = '<div>' +
-                '<p style="font-size: 12px; margin-bottom: 10px;">Your account is suspended due to excessive negative balance ($' + walletBalance.toFixed(2) + '). Explain why we should restore your credit line:</p>' +
+                '<p style="font-size: 12px; margin-bottom: 10px;">Your account is suspended due to negative balance ($' + walletBalance.toFixed(2) + '). Explain why we should restore your credit line:</p>' +
                 '<textarea id="appeal-reason" class="notepad-textarea" style="height: 90px;" placeholder="I promise to spend more responsibly..."></textarea>' +
                 '<div style="margin-top: 10px; display: flex; gap: 10px;">' +
                 '<button class="btn-ui" style="flex: 1;" onclick="submitAppeal(this)">Submit Appeal</button>' +
@@ -1291,7 +1723,7 @@
             }
 
             const win = btn.closest('.window');
-            win.remove();
+            if (win) win.remove();
 
             walletBalance = 1000.00;
             isAccountSuspended = false;
@@ -1300,7 +1732,7 @@
             createWindow('Appeal Approved!', 
                 '<h3 style="color: green;">ACCOUNT RESTORED!</h3>' +
                 '<p>Our AI automated team evaluated your appeal and decided to forgive your debt.</p>' +
-                '<p>Your new credit line of <strong>$1,000.00</strong> has been re-issued. Happy shopping!</p>',
+                '<p>Your credit line of <strong>$1,000.00</strong> has been re-issued. Happy shopping!</p>',
                 320
             );
         }
@@ -1315,6 +1747,10 @@
         }
 
         function randomizeKeyPress(e) {
+            if (e.target.classList.contains('clean-input')) {
+                return;
+            }
+
             if (e.key === 'Backspace' || e.key === 'Delete' || e.key === 'Enter' || e.key === 'Tab') {
                 if (e.key === 'Enter' && e.target.classList.contains('browser-url')) {
                     navigateBrowser();
@@ -1337,19 +1773,51 @@
             if (Math.random() < 0.08) spawnRandomAd();
         }
 
-        // Maximized Shopping App with Account Panel Integrated
+        // MEGADEALS.EXE SHOPPING APP
         function openShopApp() {
-            let productsHTML = '<div class="shop-list-max">';
-            for (let p of storeProducts) {
-                productsHTML += '<div class="shop-card-max">' +
-                    '<div>' +
-                    '<h4>' + p.name + '</h4>' +
-                    '<p><s>$' + p.listPrice.toFixed(2) + '</s> <strong style="color: green; font-size: 14px;">$' + p.dealPrice.toFixed(2) + '</strong></p>' +
-                    '</div>' +
-                    '<button class="btn-ui" ' + (isAccountSuspended ? 'disabled' : '') + ' onclick="selectProduct(\'' + p.id + '\')">Buy Now</button>' +
+            let mainContentHTML = '';
+
+            if (isAccountSuspended) {
+                mainContentHTML = '<div style="background:#ffdddd; border:2px solid red; padding:25px; border-radius:8px; text-align:center;">' +
+                    '<h2 style="color:red; margin-top:0;">⛔ ACCOUNT & CREDIT CARD SUSPENDED</h2>' +
+                    '<p>Your balance fell below $0.00 (<strong>$' + walletBalance.toFixed(2) + '</strong>). All transactions and linked virtual cards are locked.</p>' +
+                    '<button class="btn-ui btn-danger" onclick="openAppealForm()">📑 Submit Reinstatement Appeal</button>' +
                     '</div>';
+            } else if (shopTab === 'store') {
+                mainContentHTML = '<div class="shop-list-max">';
+                for (let p of storeProducts) {
+                    let adjustedDealPrice = p.dealPrice * priceMultiplier;
+                    let adjustedListPrice = p.listPrice * priceMultiplier;
+                    let adjustedFee = p.fee * priceMultiplier;
+
+                    mainContentHTML += '<div class="shop-card-max">' +
+                        '<div>' +
+                        '<h4>' + p.name + '</h4>' +
+                        '<p><small>Required Plan: ' + p.tier + '</small></p>' +
+                        '<p><s>$' + adjustedListPrice.toFixed(2) + '</s> <strong style="color: green; font-size: 14px;">$' + adjustedDealPrice.toFixed(2) + '</strong>' + 
+                        (adjustedFee > 0 ? '<br><small style="color:red;">+ $' + adjustedFee.toFixed(2) + ' Fee</small>' : '') + '</p>' +
+                        (isProTierActive ? '<small style="color: orange; font-weight: bold;">⚡ 1000x PRO PRICE ACTIVE</small>' : '') +
+                        '</div>' +
+                        '<button class="btn-ui" onclick="selectProduct(\'' + p.id + '\')">Buy Now</button>' +
+                        '</div>';
+                }
+                mainContentHTML += '</div>';
+            } else if (shopTab === 'subscriptions') {
+                mainContentHTML = '<div class="shop-list-max">';
+                for (let sub of subPlans) {
+                    const isPro = sub.id === 'pro';
+                    mainContentHTML += '<div class="shop-card-max ' + (isPro ? 'pro-card' : 'sub-card') + '">' +
+                        '<div>' +
+                        '<h4>' + sub.name + '</h4>' +
+                        '<p>' + sub.desc + '</p>' +
+                        '<p style="font-size:16px; font-weight:bold; color:#0067c0;">$' + sub.price.toFixed(2) + ' / mo</p>' +
+                        '</div>' +
+                        '<button class="btn-ui" ' + (isProTierActive ? 'disabled' : '') + ' onclick="buySubscription(\'' + sub.id + '\', \'' + sub.name + '\', ' + sub.price + ')">' + 
+                        (currentSubTier === sub.name ? 'Active Plan' : (isProTierActive ? '🔒 LOCKED FOREVER' : 'Select Plan')) + '</button>' +
+                        '</div>';
+                }
+                mainContentHTML += '</div>';
             }
-            productsHTML += '</div>';
 
             const cardClass = isAccountSuspended ? "credit-card-ui frozen" : "credit-card-ui";
             const badgeHTML = isAccountSuspended ? '<div class="suspended-badge">FROZEN</div>' : '';
@@ -1361,7 +1829,7 @@
                 '<div class="user-avatar" style="width: 42px; height: 42px; font-size: 18px;">U</div>' +
                 '<div>' +
                 '<div style="font-weight: bold; font-size: 14px;">Unsuspecting Victim</div>' +
-                '<div style="font-size: 11px; color: #666;">VIP Platinum Buyer</div>' +
+                '<div style="font-size: 11px; color: #666;">' + currentSubTier + '</div>' +
                 '</div>' +
                 '</div>' +
                 '<hr style="border:0; border-top: 1px solid #eee; margin: 0;">' +
@@ -1378,49 +1846,100 @@
                 '<div style="font-size: 9px;">EXP: 12/99</div>' +
                 '</div>' +
                 '</div>' +
+                (!cardRegisteredForPro ? '<button class="btn-ui" style="background:#ffd700; color:#000; font-size:11px;" onclick="openCreditCardRegistration()">💳 Register Card (For Pro Tier)</button>' : '') +
                 (isAccountSuspended ? '<button class="btn-ui btn-danger" style="width: 100%; margin-top: auto;" onclick="openAppealForm()">📑 Submit Appeal</button>' : '') +
                 '</div>' +
-                '<!-- Store Main Grid -->' +
+
+                '<!-- Store Main Content -->' +
                 '<div class="shop-main">' +
+                '<div style="display:flex; justify-content:space-between; align-items:center;">' +
                 '<div>' +
-                '<h2 style="margin: 0 0 5px 0;">MegaDeals Store 2026</h2>' +
-                '<p style="margin: 0; color: #666; font-size: 12px;">Exclusive deals automatically matched to your high credit line!</p>' +
+                '<h2 style="margin: 0 0 5px 0;">🛍️ MegaDeals.exe Store</h2>' +
+                '<p style="margin: 0; color: #666; font-size: 12px;">Exclusive deals directly integrated with your wallet!</p>' +
                 '</div>' +
-                productsHTML +
+                '<div>' +
+                '<button class="btn-ui" style="margin-right:5px; background:' + (shopTab === 'store' ? '#e94560' : '#0067c0') + ';" onclick="switchShopTab(\'store\')">Storefront</button>' +
+                '<button class="btn-ui" style="background:' + (shopTab === 'subscriptions' ? '#e94560' : '#0067c0') + ';" onclick="switchShopTab(\'subscriptions\')">Subscriptions</button>' +
+                '</div>' +
+                '</div>' +
+                mainContentHTML +
                 '</div>' +
                 '</div>';
 
-            createWindow('MegaDeals Store 2026 - Official Storefront', shopLayoutHTML, 0, false, true);
+            createWindow('MegaDeals.exe Storefront', shopLayoutHTML, 0, false, true);
+        }
+
+        function switchShopTab(tab) {
+            shopTab = tab;
+            const shopWin = Array.from(document.querySelectorAll('.window')).find(w => w.innerText.includes('MegaDeals.exe Store'));
+            if (shopWin) {
+                shopWin.remove();
+            }
+            openShopApp();
         }
 
         function selectProduct(productId) {
             if (isAccountSuspended) {
-                alert('Account is suspended! Restore your wallet balance first.');
+                alert('Account is suspended! Submit an appeal to restore access.');
                 return;
             }
 
             const p = storeProducts.find(item => item.id === productId);
             if (!p) return;
 
-            const totalCharge = p.dealPrice + p.fee;
+            const baseDealPrice = p.dealPrice * priceMultiplier;
+            const baseFee = p.fee * priceMultiplier;
+            const totalCharge = baseDealPrice + baseFee;
             walletBalance -= totalCharge;
-
-            if (walletBalance < 0) {
-                isAccountSuspended = true;
-            }
 
             updateWalletUI();
 
             createWindow('Order Confirmed!', 
                 '<h3 style="color: red;">ORDER PROCESSED!</h3>' +
                 '<p>Item: <strong>' + p.name + '</strong></p>' +
-                '<p>Base Price: $' + p.dealPrice.toFixed(2) + '</p>' +
-                '<p>Mandatory Hidden Convenience Fee: $' + p.fee.toFixed(2) + '</p>' +
+                '<p>Base Price: $' + baseDealPrice.toFixed(2) + '</p>' +
+                (baseFee > 0 ? '<p>Mandatory Hidden Fee: $' + baseFee.toFixed(2) + '</p>' : '') +
                 '<hr style="border: 0; border-top: 1px solid #ccc;">' +
                 '<p><strong>Total Deducted:</strong> $' + totalCharge.toFixed(2) + '</p>' +
                 '<p>New Wallet Balance: <strong style="color:' + (walletBalance < 0 ? 'red' : 'green') + '">$' + walletBalance.toFixed(2) + '</strong></p>' +
                 (isAccountSuspended ? '<p style="background: #ff4d4d; color: white; padding: 6px; border-radius: 4px; text-align: center; font-size: 11px;">⚠️ BALANCE NEGATIVE: CARD & ACCOUNT FROZEN!</p>' : ''), 
                 360
+            );
+
+            spawnRandomAd();
+        }
+
+        function buySubscription(subId, tierName, price) {
+            if (isProTierActive) {
+                alert('You are locked in Pro Tier forever! Changing plans is strictly prohibited! Yippee!');
+                return;
+            }
+
+            if (subId === 'pro') {
+                if (!cardRegisteredForPro) {
+                    alert('You must fill out your complete Credit Card info in the Wallet App first!');
+                    openCreditCardRegistration();
+                    return;
+                }
+                isProTierActive = true;
+                priceMultiplier = 1000;
+            }
+
+            if (isAccountSuspended) {
+                alert('Account is suspended! Submit an appeal to restore access.');
+                return;
+            }
+
+            walletBalance -= price;
+            currentSubTier = tierName;
+            updateWalletUI();
+
+            createWindow('Subscription Updated!', 
+                '<h3 style="color: green;">PLAN UPGRADED!</h3>' +
+                '<p>Your active subscription is now: <strong>' + tierName + '</strong></p>' +
+                '<p>Billed Amount: $' + price.toFixed(2) + '</p>' +
+                (isProTierActive ? '<p style="color:red; font-weight:bold;">⚡ PERMANENT LOCK ACTIVATED: You cannot downgrade plans ever again! Yippee!</p>' : ''),
+                320
             );
 
             spawnRandomAd();
@@ -1442,7 +1961,7 @@
         function openCardFile() {
             const content = '<h3>Confidential Document</h3>' +
                 '<p>Card Number: <strong style="user-select: all; background: #ffffa0; padding: 2px 5px;">' + linkedCardNumber + '</strong></p>' +
-                '<p><small>(Select and copy this card number to use in MegaDeals.exe)</small></p>';
+                '<p><small>(Select and copy this card number to use in Wallet Registration!)</small></p>';
             createWindow('CreditCard.txt - Notepad', content, 320);
         }
 
@@ -1497,6 +2016,8 @@
                     setTimeout(function() {
                         bsod.style.display = 'none';
                         document.body.classList.remove('glitch-mode');
+                        document.body.classList.remove('battery-saver-mode');
+                        document.body.classList.remove('high-contrast-mode');
                         trollLevel = 0;
                         adsClosedCount = 0;
                         alert("System restored!");
@@ -1525,9 +2046,9 @@
                 win.style.top = (e.clientY - posY) + 'px';
             }
 
-            document.addEventListener('mousemove', move);
-            document.addEventListener('mouseup', function() {
-                document.removeEventListener('mousemove', move);
+            document.body.addEventListener('mousemove', move);
+            document.body.addEventListener('mouseup', function() {
+                document.body.removeEventListener('mousemove', move);
             }, { once: true });
         }
     </script>
