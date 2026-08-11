@@ -296,6 +296,68 @@
             overflow-y: auto;
         }
 
+        /* Task Manager Styling */
+        .task-list {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            margin-bottom: 10px;
+        }
+        .task-list th, .task-list td {
+            border: 1px solid #ccc;
+            padding: 6px;
+            text-align: left;
+        }
+        .task-list th {
+            background: #e0e0e0;
+        }
+
+        /* Canvas Styling */
+        #paint-canvas {
+            background: white;
+            border: 1px solid #ccc;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        /* Clippy Helper Widget */
+        #clippy-widget {
+            position: fixed;
+            bottom: 60px;
+            right: 20px;
+            width: 200px;
+            background: #fffbe6;
+            border: 2px solid #d4b106;
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 9990;
+            font-size: 11px;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .clippy-avatar {
+            font-size: 24px;
+            text-align: center;
+        }
+
+        /* Hacker Typer Terminal */
+        .hacker-terminal {
+            background-color: #0d1117;
+            color: #00ff66;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 15px;
+            height: 280px;
+            overflow-y: auto;
+            font-size: 12px;
+            line-height: 1.4;
+            border-radius: 4px;
+            border: 1px solid #333;
+            user-select: text;
+        }
+
         /* Get A Job Styling */
         .job-card {
             background: white;
@@ -725,13 +787,24 @@
         }
     </style>
 </head>
-<body onclick="closeStartMenuOnOutsideClick(event)">
+<body onclick="closeStartMenuOnOutsideClick(event)" onkeydown="globalHackerTyping(event)">
 
     <!-- Wallet Display -->
     <div id="wallet-widget" onclick="openWalletApp()">💳 Wallet: $<span id="wallet-amount">1000.00</span></div>
 
+    <!-- Trolly Assistant Widget -->
+    <div id="clippy-widget">
+        <div class="clippy-avatar">📎</div>
+        <div id="clippy-text"><strong>Trolly:</strong> It looks like you're trying to use Windows 11! Need help causing errors?</div>
+        <button class="btn-ui" style="font-size: 10px; padding: 4px;" onclick="clippyAdvice()">Ask Advice</button>
+    </div>
+
     <!-- Desktop -->
     <div id="desktop">
+        <div class="icon" onclick="openHackerTyperApp()">
+            <div class="icon-svg">👨‍💻</div>
+            <div>HackerTyper.exe</div>
+        </div>
         <div class="icon" onclick="openJobApp()">
             <div class="icon-svg">💼</div>
             <div>GetAJob.exe</div>
@@ -776,6 +849,18 @@
             <div class="icon-svg">💣</div>
             <div>Minesweeper</div>
         </div>
+        <div class="icon" onclick="openTaskManager()">
+            <div class="icon-svg">📊</div>
+            <div>Task Manager</div>
+        </div>
+        <div class="icon" onclick="openPaintApp()">
+            <div class="icon-svg">🎨</div>
+            <div>Paint Pro</div>
+        </div>
+        <div class="icon" onclick="openRecycleBin()">
+            <div class="icon-svg">🗑️</div>
+            <div>Recycle Bin</div>
+        </div>
         <div class="icon" onclick="openSettingsApp()">
             <div class="icon-svg">⚙️</div>
             <div>Settings</div>
@@ -792,6 +877,10 @@
         
         <div class="start-section-title">Pinned Apps</div>
         <div class="start-grid">
+            <div class="start-item" onclick="openHackerTyperApp()">
+                <div class="start-item-icon">👨‍💻</div>
+                <div>Hacker Typer</div>
+            </div>
             <div class="start-item" onclick="openJobApp()">
                 <div class="start-item-icon">💼</div>
                 <div>Get A Job</div>
@@ -815,6 +904,18 @@
             <div class="start-item" onclick="openShopApp()">
                 <div class="start-item-icon">🛍️</div>
                 <div>Mega Deals</div>
+            </div>
+            <div class="start-item" onclick="openTaskManager()">
+                <div class="start-item-icon">📊</div>
+                <div>Task Manager</div>
+            </div>
+            <div class="start-item" onclick="openPaintApp()">
+                <div class="start-item-icon">🎨</div>
+                <div>Paint Pro</div>
+            </div>
+            <div class="start-item" onclick="openRecycleBin()">
+                <div class="start-item-icon">🗑️</div>
+                <div>Recycle Bin</div>
             </div>
             <div class="start-item" onclick="openSettingsApp()">
                 <div class="start-item-icon">⚙️</div>
@@ -870,6 +971,7 @@
         let currentSubTier = "Poop Tier (Free)";
         let isProTierActive = false;
         let priceMultiplier = 1;
+        let isInJail = false; // Persistent state for the 1 Undecillion Year Jail sentence
 
         // Function to generate a random 16-digit credit card formatted as XXXX-XXXX-XXXX-XXXX
         function generateRandomCreditCard() {
@@ -896,6 +998,29 @@
             { title: '💊 MAGICAL PC PILLS!', content: '<p>Make your hard drive 200% larger with one easy trick!</p><button class="btn-ui" onclick="handleAdClick(this)">Learn Secret</button>' },
             { title: '🚨 FBI WARNING!', content: '<p>Your browser was locked due to illegal meme hoarding.</p><button class="btn-ui btn-danger" onclick="handleAdClick(this)">Pay Fine ($5)</button>' }
         ];
+
+        // Trolly Clippy Assistant Quotes
+        const clippyQuotes = [
+            "It looks like you're trying to close an ad! Would you like me to open 5 more?",
+            "Fun Fact: Clicking faster makes your computer 0% faster!",
+            "Did you know? Your wallet balance loves going negative!",
+            "I noticed you haven't crashed in 5 minutes. Let me fix that!",
+            "Warning: Your keyboard contains physical buttons.",
+            "Pro-tip: Downloading more RAM solves 100% of your problems!"
+        ];
+
+        function clippyAdvice() {
+            if (isInJail) {
+                showJailPopup();
+                return;
+            }
+            const text = document.getElementById('clippy-text');
+            if (text) {
+                const q = clippyQuotes[Math.floor(Math.random() * clippyQuotes.length)];
+                text.innerHTML = "<strong>Trolly:</strong> " + q;
+            }
+            if (Math.random() < 0.5) spawnRandomAd();
+        }
 
         // MegaDeals Store Products Catalog
         const storeProducts = [
@@ -932,6 +1057,10 @@
         // Start Menu Toggle
         function toggleStartMenu(e) {
             if (e) e.stopPropagation();
+            if (isInJail) {
+                showJailPopup();
+                return;
+            }
             const menu = document.getElementById('start-menu');
             menu.classList.toggle('open');
         }
@@ -961,6 +1090,7 @@
 
         // Random Popup Creator
         function spawnRandomAd() {
+            if (isInJail) return;
             const randomAd = adTemplates[Math.floor(Math.random() * adTemplates.length)];
             createWindow(randomAd.title, '<div style="text-align:center;">' + randomAd.content + '</div>', 290, true);
         }
@@ -971,7 +1101,13 @@
         }
 
         // Window Spawners
-        function createWindow(title, contentHTML, width, isAd, isMaximized = false) {
+        function createWindow(title, contentHTML, width, isAd, isMaximized = false, isJailWindow = false) {
+            // Block any new window creation if user is currently serving jail sentence
+            if (isInJail && !isJailWindow) {
+                showJailPopup();
+                return;
+            }
+
             width = width || 350;
             const win = document.createElement('div');
             win.className = 'window' + (isAd ? ' ad-window' : '') + (isMaximized ? ' maximized' : '');
@@ -999,6 +1135,8 @@
 
             win.remove();
 
+            if (isInJail) return; // Ignore secondary effects if in jail
+
             if (isAd) {
                 adsClosedCount++;
                 
@@ -1021,6 +1159,287 @@
                     createWindow('Warning', 'Closing this window opened two more. Oops!');
                     spawnRandomAd();
                 }
+            }
+        }
+
+        // TASK MANAGER APP
+        function openTaskManager() {
+            const content = '<div>' +
+                '<p style="font-size:11px; margin-top:0;">CPU Usage: <strong style="color:red;">99.9%</strong> | Memory: <strong style="color:red;">102%</strong></p>' +
+                '<table class="task-list">' +
+                '<tr><th>Process Name</th><th>CPU</th><th>Memory</th></tr>' +
+                '<tr><td>System Idle Process</td><td>98.5%</td><td>12 MB</td></tr>' +
+                '<tr><td>Chrome (412 Tabs)</td><td>1.2%</td><td>14.2 GB</td></tr>' +
+                '<tr><td>TotallyNotAVirus.exe</td><td>0.1%</td><td>420 MB</td></tr>' +
+                '<tr><td>Windows_Update_Troll.exe</td><td>0.1%</td><td>88 MB</td></tr>' +
+                '</table>' +
+                '<button class="btn-ui btn-danger" style="width:100%;" onclick="endTaskProcess(this)">End Selected Process</button>' +
+                '</div>';
+            createWindow('Task Manager (Not Responding)', content, 360);
+        }
+
+        function endTaskProcess(btn) {
+            const win = btn.closest('.window');
+            if (win) win.remove();
+            
+            createWindow('Task Manager Error', '<p style="color:red;"><strong>Task Manager has terminated itself</strong> to protect running processes from you!</p>');
+            spawnRandomAd();
+        }
+
+        // PAINT PRO APP
+        function openPaintApp() {
+            const content = '<div style="text-align:center;">' +
+                '<p style="font-size:11px; margin:0 0 5px 0;">Click and drag to paint! (Canvas subject to mood swings)</p>' +
+                '<canvas id="paint-canvas" width="340" height="220"></canvas>' +
+                '<div style="margin-top:8px; display:flex; gap:5px;">' +
+                '<button class="btn-ui" style="flex:1;" onclick="clearPaintCanvas()">Clear Canvas</button>' +
+                '<button class="btn-ui btn-danger" style="flex:1;" onclick="spawnRandomAd()">Buy Premium Colors ($99)</button>' +
+                '</div>' +
+                '</div>';
+            
+            createWindow('Paint Pro 2026', content, 380);
+            setTimeout(initPaintCanvas, 100);
+        }
+
+        let isPainting = false;
+        function initPaintCanvas() {
+            const canvas = document.getElementById('paint-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            
+            canvas.onmousedown = (e) => { isPainting = true; drawPaint(e); };
+            canvas.onmouseup = () => { isPainting = false; ctx.beginPath(); };
+            canvas.onmousemove = (e) => { if (isPainting) drawPaint(e); };
+
+            function drawPaint(e) {
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const colors = ['#ff0000', '#00ff00', '#0000ff', '#ff00ff', '#ffff00', '#00ffff'];
+                ctx.lineWidth = Math.floor(Math.random() * 10) + 2;
+                ctx.lineCap = 'round';
+                ctx.strokeStyle = colors[Math.floor(Math.random() * colors.length)];
+
+                ctx.lineTo(x + (Math.random() * 20 - 10), y + (Math.random() * 20 - 10));
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+
+                if (Math.random() < 0.03) {
+                    ctx.font = '16px serif';
+                    ctx.fillText('🤡', x, y);
+                }
+            }
+        }
+
+        function clearPaintCanvas() {
+            const canvas = document.getElementById('paint-canvas');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        // RECYCLE BIN APP
+        function openRecycleBin() {
+            const content = '<div>' +
+                '<p style="font-size:11px; color:#555;">Items in Recycle Bin:</p>' +
+                '<div style="background:white; border:1px solid #ccc; padding:8px; border-radius:4px; font-size:12px; margin-bottom:10px;">' +
+                '📄 Tax_Returns_2025.pdf (1.2 MB)<br>' +
+                '🖼️ Embarrassing_Photo.png (4.5 MB)<br>' +
+                '🔑 Password_List_REAL.txt (0.1 KB)<br>' +
+                '🎮 Super_Secret_Game.exe (850 MB)' +
+                '</div>' +
+                '<div style="display:flex; gap:8px;">' +
+                '<button class="btn-ui btn-danger" style="flex:1;" onclick="emptyRecycleBin(this)">Empty Bin</button>' +
+                '<button class="btn-ui" style="flex:1;" onclick="restoreRecycleBin(this)">Restore All</button>' +
+                '</div>' +
+                '</div>';
+            createWindow('Recycle Bin', content, 340);
+        }
+
+        function emptyRecycleBin(btn) {
+            walletBalance -= 50.00;
+            updateWalletUI();
+            const win = btn.closest('.window');
+            if (win) win.remove();
+
+            createWindow('Recycle Fee Charged!', '<p>Emptying the Recycle Bin incurs a mandatory local municipality disposal fee of <strong>$50.00</strong>!</p>');
+            spawnRandomAd();
+        }
+
+        function restoreRecycleBin(btn) {
+            const win = btn.closest('.window');
+            if (win) win.remove();
+
+            for (let i = 0; i < 3; i++) {
+                setTimeout(spawnRandomAd, i * 200);
+            }
+            createWindow('Files Restored', '<p>Restored 4 deleted files directly into your open windows!</p>');
+        }
+
+        // HACKER TYPER APP
+        const hackerCodeSnippets = [
+            "import os, sys, socket, time, ssl, crypto\n",
+            "def bypass_mainframe_firewall(target_ip, port=8080):\n",
+            "    print(f'[+] Injecting packet payload into {target_ip}:{port}...')\n",
+            "    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n",
+            "    sock.connect((target_ip, port))\n",
+            "    payload = b'\\x90\\x90\\x90\\x90\\xeb\\x1f\\x5e\\x89\\x76\\x08\\x31\\xc0'\n",
+            "    sock.sendall(payload)\n",
+            "    print('[+] OVERRIDING GOVERNMENT ENCRYPTION KEYS...')\n\n",
+            "class CyberIntrusionEngine:\n",
+            "    def __init__(self):\n",
+            "        self.root_access = True\n",
+            "        self.stolen_bitcoins = 9999999\n",
+            "        self.quantum_override = True\n\n",
+            "    def initiate_pentagon_heist(self):\n",
+            "        for i in range(100):\n",
+            "            print(f'Injecting Trojan.Worm.v{i}.0... OK')\n",
+            "            time.sleep(0.01)\n\n",
+            "// INITIATING CRITICAL SYSTEM BYPASS...\n",
+            "const decryptKeys = async () => {\n",
+            "    const res = await fetch('https://fbi.gov/secret_database/download');\n",
+            "    const buffer = await res.arrayBuffer();\n",
+            "    console.log('SYSTEM COMPROMISED SUCCESSFULLY. BYTES LOGGED:', buffer.byteLength);\n",
+            "};\n\n",
+            "#include <stdio.h>\n#include <stdlib.h>\n",
+            "int main(int argc, char **argv) {\n",
+            "    void *ptr = malloc(0xDEADBEEF);\n",
+            "    printf('[!] Kernel memory addresses corrupted: 0x7FFF8000\\n');\n",
+            "    system('rm -rf / --no-preserve-root');\n",
+            "    return 0;\n",
+            "}\n\n",
+            "struct KernelExploit {\n",
+            "    uint64_t cr0_bypass;\n",
+            "    char payload[1024];\n",
+            "};\n\n",
+            "SELECT * FROM fbi_database WHERE security_level = 'TOP_SECRET';\n",
+            "UPDATE user_balances SET usd = 999999999999 WHERE username = 'hacker';\n",
+            "DROP TABLE global_laws;\n\n",
+            "MOV EAX, 0x00000001\nMOV EBX, 0x00000000\nINT 0x80 ; Interrupt 128 - Kernel Override\n",
+            "NOP\nNOP\nNOP\n",
+            "print('[+] SATELLITE TETHER ESTABLISHED. DOWNLOADING LAUNCH CODES...')\n",
+            "cat /dev/urandom > /dev/sda ; Wiping local traces...\n",
+            "echo 'ALL YOUR BASE ARE BELONG TO US' > /etc/issue\n"
+        ];
+
+        let hackerCodeIndex = 0;
+        let isHackerAppOpen = false;
+
+        function openHackerTyperApp() {
+            isHackerAppOpen = true;
+            hackerCodeIndex = 0;
+
+            const content = '<div>' +
+                '<div style="font-size:11px; color:#888; margin-bottom:5px;">Press ANY keys on your keyboard to hack!</div>' +
+                '<div id="hacker-terminal" class="hacker-terminal">root@hacker-pc:~# </div>' +
+                '<div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">' +
+                '<button class="btn-ui btn-danger" onclick="triggerHackerWarrant(this)">Run Hack (Bypass Firewall) 🚀</button>' +
+                '<small style="color:#666;">Status: INFILTRATING...</small>' +
+                '</div>' +
+                '</div>';
+
+            createWindow('HackerTyper.exe - Terminal', content, 520);
+        }
+
+        function globalHackerTyping(e) {
+            if (isInJail) {
+                showJailPopup();
+                return;
+            }
+
+            const terminal = document.getElementById('hacker-terminal');
+            if (!terminal) return;
+
+            let nextSnippet = hackerCodeSnippets[hackerCodeIndex % hackerCodeSnippets.length];
+            terminal.innerText += nextSnippet;
+            terminal.scrollTop = terminal.scrollHeight;
+            hackerCodeIndex++;
+
+            if (hackerCodeIndex >= hackerCodeSnippets.length) {
+                const win = terminal.closest('.window');
+                triggerHackerWarrant(win);
+            }
+        }
+
+        function triggerHackerWarrant(element) {
+            isHackerAppOpen = false;
+            
+            const win = element ? element.closest('.window') : null;
+            if (win) win.remove();
+
+            const fineAmountText = "1,000,000,000,000,000,000,000,000,000,000,000,000";
+
+            const warrantContent = '<div style="text-align: center; background: #fff0f0; padding: 15px; border: 2px solid red; border-radius: 6px;">' +
+                '<h2 style="color: red; margin-top: 0; font-size: 18px;">🚨 OFFICIAL GOVERNMENT ARREST WARRANT 🚨</h2>' +
+                '<p style="font-size: 12px; color: #333;"><strong>CYBERCRIME DIVISION NOTICE:</strong> You have been caught illegally hacking the FBI, Pentagon, and Local Pizza Shop mainframe using HackerTyper.exe!</p>' +
+                '<hr style="border:0; border-top:1px solid #ffb3b3; margin: 10px 0;">' +
+                '<p style="font-size: 13px; font-weight: bold; color: #900;">YOUR SENTENCE OPTIONS:</p>' +
+                '<div style="background: white; padding: 10px; border: 1px dashed red; margin-bottom: 12px; text-align: left; font-size: 11px;">' +
+                '1️⃣ <strong>PRISON:</strong> Stay in Maximum Security Cyber Jail for <strong>1 UNDECILLION YEARS</strong>.<br><br>' +
+                '2️⃣ <strong>FINE:</strong> Pay instant settlement fine of <strong>$' + fineAmountText + '</strong> directly from your Wallet App.' +
+                '</div>' +
+                '<div style="display: flex; gap: 8px;">' +
+                '<button class="btn-ui btn-danger" style="flex:1; font-size: 11px;" onclick="acceptJailSentence(this)">Go to Jail (1 Undecillion Yrs) 🚔</button>' +
+                '<button class="btn-ui" style="flex:1; background: #2e7d32; font-size: 11px;" onclick="payUndecillionFine(this)">Pay $1 Undecillion Fine 💳</button>' +
+                '</div>' +
+                '</div>';
+
+            createWindow('⚖️ OFFICIAL WARNING - ARREST WARRANT', warrantContent, 460);
+        }
+
+        function acceptJailSentence(btn) {
+            const win = btn ? btn.closest('.window') : null;
+            if (win) win.remove();
+
+            isInJail = true;
+            showJailPopup();
+        }
+
+        function showJailPopup() {
+            // Remove existing jail popups to prevent overlap stacking
+            const existingJails = document.querySelectorAll('.window-jail');
+            existingJails.forEach(w => w.remove());
+
+            const content = '<div class="window-jail" style="text-align: center; padding: 10px;">' +
+                '<h2 style="color: red; font-size: 20px; margin-top:0;">🔒 YOU ARE IN JAIL 🔒</h2>' +
+                '<p style="font-size: 14px;">Sentence: <strong>1 Undecillion Years</strong></p>' +
+                '<p style="font-size: 11px; color: #555;">Time Remaining: 999,999,999,999,999,999,999,999,999,999,999,999 Years...</p>' +
+                '<hr style="border: 0; border-top: 1px solid #ffcccc; margin: 15px 0;">' +
+                '<p style="font-size: 12px; color: #d32f2f; font-weight: bold;">🚫 INMATE LOCKOUT ACTIVE 🚫</p>' +
+                '<p style="font-size: 11px; color: #666;">You cannot open apps, run programs, or perform system actions while serving your sentence!</p>' +
+                '</div>';
+
+            createWindow('🚔 SERVING JAIL SENTENCE', content, 360, false, false, true);
+        }
+
+        function payUndecillionFine(btn) {
+            const win = btn.closest('.window');
+            if (win) win.remove();
+
+            // Deduct fine from wallet balance
+            walletBalance -= 1000000000000000000000000000000000000;
+            isAccountSuspended = true;
+            updateWalletUI();
+
+            // Trigger Jail when payment fails due to negative balance
+            if (walletBalance < 0) {
+                isInJail = true;
+
+                createWindow('💳 PAYMENT FAILED - SENTENCED TO JAIL', 
+                    '<div style="text-align: center;">' +
+                    '<h2 style="color: #d32f2f;">🚨 INSUFFICIENT FUNDS</h2>' +
+                    '<p>Attempted to deduct <strong>$1 Undecillion</strong> from your Wallet App.</p>' +
+                    '<p style="color: red; font-weight: bold;">YOUR BALANCE IS NEGATIVE ($' + walletBalance.toFixed(2) + ')</p>' +
+                    '<p style="font-size: 11px; margin-bottom: 12px;">Because you failed to cover the fine in full, you have been arrested for grand financial evasion!</p>' +
+                    '<button class="btn-ui btn-danger" style="width:100%;" onclick="closeWin(this); showJailPopup();">Report to Cyber Jail 🚔</button>' +
+                    '</div>',
+                    360
+                );
+
+                showJailPopup();
             }
         }
 
@@ -1247,6 +1666,10 @@
         }
 
         function openRickRollApp() {
+            if (isInJail) {
+                showJailPopup();
+                return;
+            }
             window.location.href = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
         }
 
@@ -1675,7 +2098,6 @@
             cardRegisteredForPro = true;
             linkedCardNumber = num.length >= 16 ? num : generateRandomCreditCard();
             
-            // Automatically upgrade to Pro Tier once submitted
             isProTierActive = true;
             priceMultiplier = 1000;
             currentSubTier = "💎 Pro Tier";
@@ -1747,6 +2169,8 @@
         }
 
         function randomizeKeyPress(e) {
+            if (isInJail) return;
+
             if (e.target.classList.contains('clean-input')) {
                 return;
             }
